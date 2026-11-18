@@ -30,3 +30,4 @@ security-*/
 .playwright-mcp/
 
 .claude/
+.vercel

@@ -1,4 +1,4 @@
-import { FaFileLines, FaGithub } from 'react-icons/fa6';
+import { FaEnvelope, FaFileLines, FaGithub } from 'react-icons/fa6';
 import { CvButton } from '../../../../components/ui/cv-viewer';
 import { CHAPTERS } from '../../chapters';
 import { delay } from '../../../../lib/motion';
@@ -98,6 +98,13 @@ export function Prologue() {
           >
             See the work
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+          <a
+            className="flex items-center gap-3 rounded-lg border border-accent px-6 py-4 font-mono text-[13px] uppercase tracking-[0.1em] text-fg transition-colors hover:bg-accent hover:text-accent-ink max-[560px]:w-full max-[560px]:justify-center"
+            href="#epilogue"
+          >
+            <FaEnvelope size={16} aria-hidden="true" />
+            Contact me
           </a>
           <a
             className="flex items-center gap-3 rounded-lg border border-line px-6 py-4 font-mono text-[13px] uppercase tracking-[0.1em] text-fg-dim transition-colors hover:border-accent hover:text-fg max-[560px]:w-full max-[560px]:justify-center"

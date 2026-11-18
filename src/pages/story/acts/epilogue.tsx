@@ -2,6 +2,7 @@ import { FaDownload, FaFileLines } from 'react-icons/fa6';
 import { CvButton } from '../../../components/ui/cv-viewer';
 import { CV_FILE, CV_PDF } from '../../../lib/cv';
 import { PROFILE } from '../../../content/profile';
+import { ContactForm } from './contact-form';
 
 const CV = 'flex h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-5 font-mono text-[12px] uppercase tracking-[0.1em] transition-colors';
 
@@ -14,6 +15,9 @@ export function Epilogue() {
       >
         {PROFILE.email}
       </a>
+      <div className="mt-10">
+        <ContactForm />
+      </div>
       <div className="mt-10 flex flex-wrap gap-3">
         <a href={CV_PDF} download={CV_FILE} className={CV + ' border-accent bg-accent text-accent-ink hover:bg-accent-soft'}>
           <FaDownload size={12} aria-hidden="true" />

@@ -130,8 +130,23 @@
       "destination": "https://sahabatsentarum-six.vercel.app/sahabatsentarum/:path*"
     },
     {
+      "source": "/metalvlug/",
+      "destination": "https://metal-vlugmetalvlug.vercel.app/"
+    },
+    {
+      "source": "/metalvlug/:path*",
+      "destination": "https://metal-vlugmetalvlug.vercel.app/:path*"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/metalvlug",
+      "destination": "/metalvlug/",
+      "permanent": true
     }
   ]
 }

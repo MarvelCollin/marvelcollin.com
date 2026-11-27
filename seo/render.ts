@@ -98,7 +98,7 @@ export function summary(d: SiteData): string {
   const study = d.education.find((e) => /present/i.test(e.yr));
   const studying = study ? `, and is studying for a ${study.degree} at ${study.school}` : '';
   return (
-    `${PROFILE.name} is a ${PROFILE.jobTitle.toLowerCase()} based in ${PROFILE.city}, ${PROFILE.country}. ` +
+    `${PROFILE.name} is a ${PROFILE.jobTitle.toLowerCase()} working remotely. ` +
     `${PROFILE.name} works at the ${PROFILE.employer}${studying}. ` +
     `Focus areas are ${PROFILE.focus}, mostly with ${PROFILE.stack}. ` +
     `Open to ${PROFILE.openTo}.`
@@ -117,7 +117,6 @@ function person(d: SiteData): object {
     description: summary(d),
     worksFor: { '@type': 'Organization', name: PROFILE.employer },
     alumniOf: unique(d.education.map((e) => e.school)).map((name) => ({ '@type': 'CollegeOrUniversity', name })),
-    address: { '@type': 'PostalAddress', addressLocality: PROFILE.city, addressCountry: PROFILE.countryCode },
     knowsLanguage: PROFILE.languages.map((l) => l.code),
     knowsAbout: unique(d.skills.map((s) => s.name)),
     award: d.recognition.map((a) => `${a.name}, ${a.where} (${a.yr})`),
@@ -153,7 +152,7 @@ export function homePage(d: SiteData): Page {
   const body = [
     `<main data-seed>`,
     `<header><h1>${esc(PROFILE.name)}</h1>`,
-    para(`${PROFILE.jobTitle} · ${PROFILE.city}, ${PROFILE.country}`),
+    para(`${PROFILE.jobTitle} · ${PROFILE.location}`),
     contact(),
     `</header>`,
     `<section><h2>Who is ${esc(PROFILE.name)}?</h2>`,
@@ -212,7 +211,7 @@ export function workPage(d: SiteData, w: Project): Page {
     prose(outcome(w)),
     links.length ? `<p>${links.join(' · ')}</p>` : '',
     `</article>`,
-    `<footer>${para(`Built by ${PROFILE.name}, ${PROFILE.jobTitle.toLowerCase()} in ${PROFILE.city}.`)}${contact()}</footer>`,
+    `<footer>${para(`Built by ${PROFILE.name}, ${PROFILE.jobTitle.toLowerCase()}.`)}${contact()}</footer>`,
     `</main>`,
   ].join('');
   return {

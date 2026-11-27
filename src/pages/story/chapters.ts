@@ -5,8 +5,8 @@ export const CHAPTERS: Chapter[] = [
     id: 'prologue',
     numeral: '00',
     label: 'Prologue',
-    dek: 'Fullstack engineer in Jakarta.',
-    marginal: 'Jakarta',
+    dek: 'Fullstack engineer working remotely.',
+    marginal: 'Remote',
     band: false,
   },
   {

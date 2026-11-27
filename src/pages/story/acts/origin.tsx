@@ -12,7 +12,7 @@ import { Reveal } from '../../../components/ui/reveal';
 import { EntrySkeleton } from '../../../components/ui/skeleton';
 
 const FACTS = [
-  { term: 'Based in', detail: `${PROFILE.city}, ${PROFILE.country}` },
+  { term: 'Based in', detail: PROFILE.location },
   { term: 'Languages', detail: PROFILE.languages.map((l) => l.label).join(', ') },
 ];
 

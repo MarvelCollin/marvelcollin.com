@@ -33,7 +33,7 @@ export function Epilogue() {
           <a key={l.label} className="text-accent-soft transition-colors hover:text-fg" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
         ))}
       </div>
-      <p className="mt-10 text-[13px] text-muted">{PROFILE.city}, {PROFILE.country} · {PROFILE.timezone}</p>
+      <p className="mt-10 text-[13px] text-muted">{PROFILE.location} · {PROFILE.timezone}</p>
     </div>
   );
 }

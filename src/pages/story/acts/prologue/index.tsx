@@ -10,7 +10,7 @@ import { Review } from './review';
 const COUNT = CHAPTERS.length - 1;
 const SPEC: [string, string][] = [
   ['Focus', 'Fullstack engineering · AI · DevOps'],
-  ['Base', 'Jakarta, Indonesia · GMT+7'],
+  ['Base', 'Remote · GMT+7'],
   ['Stack', 'Go · .NET Core · TypeScript · Linux'],
 ];
 const ROLES: { kind: string; title: string; where: string; work: string }[] = [

@@ -22,7 +22,7 @@ export function Portrait() {
         />
         <figcaption className="flex justify-between pt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-paper-dim max-[560px]:hidden">
           <span>Marvel Collin</span>
-          <span>Jakarta</span>
+          <span>Remote</span>
         </figcaption>
       </div>
     </figure>

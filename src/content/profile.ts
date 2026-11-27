@@ -5,9 +5,7 @@ export const PROFILE = {
   jobTitle: 'Fullstack Software Engineer',
   employer: 'Software Laboratory Center, BINUS University',
   school: 'BINUS University',
-  city: 'Jakarta',
-  country: 'Indonesia',
-  countryCode: 'ID',
+  location: 'Remote',
   timezone: 'GMT+7',
   languages: [
     { code: 'en', label: 'English fluent' },

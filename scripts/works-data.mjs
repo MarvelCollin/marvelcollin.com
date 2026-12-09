@@ -12,9 +12,9 @@ export const WORKS = [
     body: [
       'Kain Studio is a Shopify storefront for a small linen and denim label, built as a full redesign of Shopify\'s Horizon theme. The home page moves like a magazine, with a full screen hero, a pinned feature image with numbered facts, a hover list that swaps the image beside it and story cards that stack over each other.',
       'Shopping stays on one page. The mega menu and phone drawer lead into collections that filter by type, colour, size, price and availability and sort in place. Product cards carry colour swatches and a quick add bar, the product page has a size guide drawer, a cloth spec panel and a sticky add to cart bar on phones, and the cart drawer shows a free shipping progress bar with a one tap upsell.',
-      'Everything a merchant would change lives in the theme editor as sections, blocks and settings, including the free shipping threshold and the upsell collection. Scroll layout shift is 0 at desktop, tablet and phone widths, desktop Lighthouse is 100, and 13 shopper flows from search to checkout are tested end to end in headless Chrome.',
+      'Everything a merchant would change lives in the theme editor as sections, blocks and settings, including the free shipping threshold and the upsell collection, and 13 shopper flows from search to checkout are tested end to end in headless Chrome.',
     ],
-    result: 'Lighthouse desktop 100',
+    result: '13 shopper flows tested',
     tone: 'navy',
     stills: [
       'Home page hero',
@@ -47,7 +47,7 @@ export const WORKS = [
     body: [
       'Glut is a booking site for a small sauna house, built on WordPress around my own plugin. Weekly slots turn into dated sessions for the next three weeks, booking locks the last place inside a transaction so it can never be sold twice, and a full session offers a waitlist that books and charges the next person the moment someone cancels.',
       'Credit packs and a month pass are WooCommerce products, and every credit change is a ledger row so the balance always adds up. Members get their own area with bookings, credits and an inline cancel that explains what happens to the credit before it cancels. The owner gets a Today view, rosters with attendance, a walk-in desk and a Front desk staff role.',
-      'The front end is a slow, type-led scroll story: a giant GLUT wordmark that hands over to the header, a pinned one round scene and colour chapters the header follows, all turned off with reduced motion. The plugin has a REST API and 56 PHPUnit tests, and the home page scores 98 on mobile Lighthouse.',
+      'The front end is a slow, type-led scroll story: a giant GLUT wordmark that hands over to the header, a pinned one round scene and colour chapters the header follows, all turned off with reduced motion. The plugin has a REST API and 56 PHPUnit tests.',
     ],
     result: '56 PHPUnit tests',
     tone: 'vermillion',
@@ -84,7 +84,7 @@ export const WORKS = [
       'A custom booking plugin on WooCommerce runs the slots. Each slot has two repair stands, a slot that fills while the page is open is refused at checkout with a clear message, and the confirmation page leads with the drop-off time and an add to calendar link. Customers move or cancel their own booking from a signed link in the email, so nobody has to call the shop.',
       'The owner edits every page in free Elementor on a Hello child theme, changes a price once in WooCommerce and sees it everywhere, and sets repair stands, opening hours and closed days from one settings screen without touching code.',
     ],
-    result: 'Lighthouse mobile 96',
+    result: '2 repair stands per slot',
     tone: 'slate',
     stills: [
       'Home page hero',
@@ -119,7 +119,7 @@ export const WORKS = [
       'A bottle kiln built in three.js turns as you scroll, with a cutaway of the stacked saggars and a glowing firebox. The scene renders in a worker on an OffscreenCanvas so scrolling stays smooth, and it falls back to a still image with reduced motion or no WebGL. Reveals and parallax run on CSS scroll timelines, so nothing flashes in late.',
       'The shop side is set up properly: variable products by glaze and size, UK VAT rounded once so the basket and receipt agree, shipping zones and branded emails. The owner gets one stock grid for every glaze and size, a Today at the studio dashboard and a settings page for firings, hours and posting cut-offs.',
     ],
-    result: 'Layout shift 0',
+    result: '3D kiln in a web worker',
     tone: 'sage',
     stills: [
       'Home page hero',

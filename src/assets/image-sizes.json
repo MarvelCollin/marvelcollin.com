@@ -191,6 +191,46 @@
       1600
     ]
   },
+  "/shots/glut-1.jpg": {
+    "base": "/img/shots/glut-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/glut-2.jpg": {
+    "base": "/img/shots/glut-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/glut-3.jpg": {
+    "base": "/img/shots/glut-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/glut-4.jpg": {
+    "base": "/img/shots/glut-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/glut-5.jpg": {
+    "base": "/img/shots/glut-5",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
   "/shots/gwbridge-1.png": {
     "base": "/img/shots/gwbridge-1",
     "widths": [
@@ -271,6 +311,46 @@
       1440
     ]
   },
+  "/shots/kain-studio-1.jpg": {
+    "base": "/img/shots/kain-studio-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/kain-studio-2.jpg": {
+    "base": "/img/shots/kain-studio-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/kain-studio-3.jpg": {
+    "base": "/img/shots/kain-studio-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/kain-studio-4.jpg": {
+    "base": "/img/shots/kain-studio-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/kain-studio-5.jpg": {
+    "base": "/img/shots/kain-studio-5",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
   "/shots/knowledge-distillation-0.png": {
     "base": "/img/shots/knowledge-distillation-0",
     "widths": [
@@ -337,6 +417,46 @@
   },
   "/shots/learning-plan-3.png": {
     "base": "/img/shots/learning-plan-3",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "/shots/loosenut-1.jpg": {
+    "base": "/img/shots/loosenut-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/loosenut-2.jpg": {
+    "base": "/img/shots/loosenut-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/loosenut-3.jpg": {
+    "base": "/img/shots/loosenut-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/loosenut-4.jpg": {
+    "base": "/img/shots/loosenut-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/loosenut-5.jpg": {
+    "base": "/img/shots/loosenut-5",
     "widths": [
       400,
       800,
@@ -647,6 +767,46 @@
   },
   "/shots/room-borrowing-3.png": {
     "base": "/img/shots/room-borrowing-3",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "/shots/saggar-1.jpg": {
+    "base": "/img/shots/saggar-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/saggar-2.jpg": {
+    "base": "/img/shots/saggar-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/saggar-3.jpg": {
+    "base": "/img/shots/saggar-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/saggar-4.jpg": {
+    "base": "/img/shots/saggar-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/saggar-5.jpg": {
+    "base": "/img/shots/saggar-5",
     "widths": [
       400,
       800,

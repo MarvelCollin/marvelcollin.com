@@ -631,6 +631,14 @@
       1600
     ]
   },
+  "/shots/owl-eyewear-3.png": {
+    "base": "/img/shots/owl-eyewear-3",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
   "/shots/pantau-1.png": {
     "base": "/img/shots/pantau-1",
     "widths": [

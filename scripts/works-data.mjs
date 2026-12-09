@@ -460,11 +460,12 @@ export const WORKS = [
     ],
     result: 'Android and iOS',
     tone: 'slate',
-    stills: ['Capture, gallery, viewer and settings'],
+    stills: ['Photo labels, capture and gallery', 'Viewer, settings and button guide'],
     cover: '/shots/owl-eyewear-1.png',
     images: [
       '/shots/owl-eyewear-1.png',
       '/shots/owl-eyewear-2.png',
+      '/shots/owl-eyewear-3.png',
     ],
     repo: null,
     live: null,

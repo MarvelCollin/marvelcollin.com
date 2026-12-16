@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { Project } from '../../../types/content';
+import { videoOf } from '../../../lib/video';
 
 function framesOf(p: Project | undefined) {
   if (!p) return { images: [], captions: [] };
-  const gallery = (p.images ?? []).filter((src) => src && src !== p.cover);
-  const images = [p.cover, ...gallery].filter(Boolean) as string[];
-  const captions = [p.name, ...gallery.map((_, i) => p.stills[i] ?? '')];
+  const video = videoOf(p);
+  const gallery = (p.images ?? []).filter((src) => src && src !== p.cover && src !== video);
+  const images = [video, p.cover, ...gallery].filter(Boolean) as string[];
+  const captions = [...(video ? [`${p.name} video tour`] : []), p.name, ...gallery.map((_, i) => p.stills[i] ?? '')];
   return { images, captions };
 }
 

@@ -169,7 +169,7 @@ export function ProjectHero({ p, frames }: { p: Project; frames: ReturnType<type
             <FrameCarousel p={p} images={frames.images} slide={frames.slide} onStep={frames.step} onOpen={frames.open} />
           </div>
           <div data-copy>
-            <FrameStrip name={p.name} images={frames.images} slide={frames.slide} onSlide={frames.setSlide} />
+            <FrameStrip name={p.name} images={frames.images} poster={p.cover} slide={frames.slide} onSlide={frames.setSlide} />
           </div>
         </div>
         <Copy p={p} />

@@ -2,11 +2,17 @@ import { memo } from 'react';
 import type { Project } from '../../types/content';
 import { TONES } from '../../content/tones';
 import { responsive } from '../../lib/img';
+import { cardVideo, videoOf } from '../../lib/video';
 import { SmartImage } from '../ui/smart-image';
+import { SmartVideo } from '../ui/smart-video';
 
 const CARD = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px';
 
 export const Thumbnail = memo(function Thumbnail({ p, sizes = CARD }: { p: Project; sizes?: string }) {
+  const video = videoOf(p);
+  if (video) {
+    return <SmartVideo src={cardVideo(video)} poster={p.cover} label={p.name} className="absolute inset-0 h-full w-full object-cover object-center" />;
+  }
   if (p.cover) {
     return <SmartImage fill {...responsive(p.cover, sizes)} alt={p.name} className="object-cover object-center" />;
   }

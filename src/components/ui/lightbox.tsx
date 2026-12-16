@@ -3,12 +3,15 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { responsive } from '../../lib/img';
 import { useModal } from '../../hooks/use-modal';
 import { useDismiss } from '../../hooks/use-dismiss';
+import { isVideo } from '../../lib/video';
 import { SmartImage } from './smart-image';
+import { SmartVideo } from './smart-video';
 
 const ARROW = 'absolute top-1/2 z-[3] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[rgba(233,227,214,0.12)] text-[22px] text-fg transition-colors hover:bg-[rgba(233,227,214,0.24)]';
 
 export function Lightbox({
   images,
+  poster,
   captions,
   name,
   index,
@@ -16,6 +19,7 @@ export function Lightbox({
   onNav,
 }: {
   images: string[];
+  poster?: string;
   captions: string[];
   name: string;
   index: number;
@@ -27,6 +31,7 @@ export function Lightbox({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLVideoElement) return;
       if (e.key === 'ArrowRight') onNav(1);
       else if (e.key === 'ArrowLeft') onNav(-1);
     };
@@ -82,13 +87,24 @@ export function Lightbox({
       <div key={index} data-frame className="lb-pop relative z-[2] cursor-auto">
         <div className="bg-paper p-[18px] shadow-[0_40px_90px_-24px_rgba(0,0,0,0.9)] max-[560px]:p-3">
           <div className="relative overflow-hidden bg-bg-2">
-            <SmartImage
-              eager
-              {...responsive(images[index], '92vw', 1600)}
-              alt={caption || name}
-              className="block max-h-[78vh] max-w-[86vw] object-contain"
-              skelStyle={{ width: 'min(70vw, 720px)', height: 'min(52vh, 480px)' }}
-            />
+            {isVideo(images[index]) ? (
+              <SmartVideo
+                src={images[index]}
+                poster={poster}
+                posterWidth={1600}
+                label={caption || name}
+                controls
+                className="block aspect-video w-[min(86vw,138vh)] object-cover"
+              />
+            ) : (
+              <SmartImage
+                eager
+                {...responsive(images[index], '92vw', 1600)}
+                alt={caption || name}
+                className="block max-h-[78vh] max-w-[86vw] object-contain"
+                skelStyle={{ width: 'min(70vw, 720px)', height: 'min(52vh, 480px)' }}
+              />
+            )}
           </div>
           <div className="px-1 pt-3 text-center text-[16px] font-medium leading-tight text-paper-ink">{caption || name}</div>
         </div>

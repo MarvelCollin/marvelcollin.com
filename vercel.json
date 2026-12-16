@@ -68,7 +68,7 @@
       ]
     },
     {
-      "source": "/(img|shots|certs|logos|me|cv)/(.*)",
+      "source": "/(img|shots|certs|logos|me|cv|videos)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "source": "/(img|shots|certs|logos|me|cv)/(.*)",
+      "source": "/(img|shots|certs|logos|me|cv|videos)/(.*)",
       "has": [
         {
           "type": "query",

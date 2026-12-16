@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 
 const ID = 'virtual:asset-versions';
 const RESOLVED = '\0' + ID;
-const DIRS = ['shots', 'certs', 'logos', 'me', 'cv'];
+const DIRS = ['shots', 'certs', 'logos', 'me', 'cv', 'videos'];
 
 type Sizes = Record<string, { base: string; widths: number[] }>;
 

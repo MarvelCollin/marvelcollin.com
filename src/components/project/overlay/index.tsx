@@ -83,6 +83,7 @@ export function ProjectOverlay({ slug, onClose }: { slug: string; onClose: () =>
           {frames.viewing !== null && frames.images.length > 0 && (
             <Lightbox
               images={frames.images}
+              poster={p.cover}
               captions={frames.captions}
               name={p.name}
               index={frames.viewing}

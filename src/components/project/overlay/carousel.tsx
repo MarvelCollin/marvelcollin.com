@@ -2,7 +2,9 @@ import { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Project } from '../../../types/content';
 import { responsive } from '../../../lib/img';
+import { isVideo } from '../../../lib/video';
 import { SmartImage } from '../../ui/smart-image';
+import { SmartVideo } from '../../ui/smart-video';
 import { Thumbnail } from '../thumbnail';
 
 const ARROW =
@@ -44,13 +46,24 @@ function Track({ p, images, slide }: { p: Project; images: string[]; slide: numb
     >
       {images.map((src, i) => (
         <div key={src} className="relative h-full w-full shrink-0" aria-hidden={i !== slide}>
-          <SmartImage
-            fill
-            eager={Math.abs(i - slide) <= 1}
-            {...responsive(src, SIZES)}
-            alt={i === 0 ? p.name : ''}
-            className="object-cover object-center"
-          />
+          {isVideo(src) ? (
+            <SmartVideo
+              src={src}
+              poster={p.cover}
+              posterWidth={1600}
+              label={p.name}
+              active={i === slide}
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          ) : (
+            <SmartImage
+              fill
+              eager={Math.abs(i - slide) <= 1}
+              {...responsive(src, SIZES)}
+              alt={i === 0 ? p.name : ''}
+              className="object-cover object-center"
+            />
+          )}
         </div>
       ))}
     </div>

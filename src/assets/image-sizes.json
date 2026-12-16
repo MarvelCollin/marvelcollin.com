@@ -295,6 +295,86 @@
       1600
     ]
   },
+  "/shots/hirple-1.jpg": {
+    "base": "/img/shots/hirple-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hirple-2.jpg": {
+    "base": "/img/shots/hirple-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hirple-3.jpg": {
+    "base": "/img/shots/hirple-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hirple-4.jpg": {
+    "base": "/img/shots/hirple-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hirple-5.jpg": {
+    "base": "/img/shots/hirple-5",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hollin-1.jpg": {
+    "base": "/img/shots/hollin-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hollin-2.jpg": {
+    "base": "/img/shots/hollin-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hollin-3.jpg": {
+    "base": "/img/shots/hollin-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hollin-4.jpg": {
+    "base": "/img/shots/hollin-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/hollin-5.jpg": {
+    "base": "/img/shots/hollin-5",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
   "/shots/itel-1.webp": {
     "base": "/img/shots/itel-1",
     "widths": [
@@ -915,6 +995,46 @@
       400,
       800,
       1600
+    ]
+  },
+  "/shots/underkeel-1.jpg": {
+    "base": "/img/shots/underkeel-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/underkeel-2.jpg": {
+    "base": "/img/shots/underkeel-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/underkeel-3.jpg": {
+    "base": "/img/shots/underkeel-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/underkeel-4.jpg": {
+    "base": "/img/shots/underkeel-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/underkeel-5.jpg": {
+    "base": "/img/shots/underkeel-5",
+    "widths": [
+      400,
+      800,
+      1440
     ]
   },
   "/certs/asean-bronze.png": {

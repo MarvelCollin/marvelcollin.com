@@ -9,4 +9,7 @@ export const WORK_TYPES: Record<string, string> = {
   loosenut: 'WordPress · Booking',
   glut: 'WordPress · Booking plugin',
   'kain-studio': 'Shopify theme',
+  underkeel: 'WordPress · SaaS · UI/UX',
+  hollin: 'WordPress · 3D configurator · UI/UX',
+  hirple: 'WordPress · 3D · UI/UX',
 };

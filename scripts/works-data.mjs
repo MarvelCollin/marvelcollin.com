@@ -122,7 +122,6 @@ export const WORKS = [
     result: '13 shopper flows tested',
     tone: 'navy',
     stills: [
-      'Home page hero',
       'Mega menu',
       'Collection filters and sort',
       'Cart drawer with the free shipping bar',
@@ -130,6 +129,7 @@ export const WORKS = [
     ],
     cover: '/shots/kain-studio-1.jpg',
     images: [
+      '/videos/kain-studio.mp4',
       '/shots/kain-studio-1.jpg',
       '/shots/kain-studio-2.jpg',
       '/shots/kain-studio-3.jpg',
@@ -157,7 +157,6 @@ export const WORKS = [
     result: '56 PHPUnit tests',
     tone: 'vermillion',
     stills: [
-      'Home page hero',
       'The one round scene',
       'Rooms',
       'Timetable with live places and the waitlist',
@@ -165,6 +164,7 @@ export const WORKS = [
     ],
     cover: '/shots/glut-1.jpg',
     images: [
+      '/videos/glut.mp4',
       '/shots/glut-1.jpg',
       '/shots/glut-2.jpg',
       '/shots/glut-3.jpg',
@@ -192,7 +192,6 @@ export const WORKS = [
     result: '2 repair stands per slot',
     tone: 'slate',
     stills: [
-      'Home page hero',
       'Wall of repair jobs that turns as you scroll',
       'Pick a drop-off day and half-hour slot',
       'Booking confirmed with add to calendar',
@@ -200,6 +199,7 @@ export const WORKS = [
     ],
     cover: '/shots/loosenut-1.jpg',
     images: [
+      '/videos/loosenut.mp4',
       '/shots/loosenut-1.jpg',
       '/shots/loosenut-2.jpg',
       '/shots/loosenut-3.jpg',
@@ -227,7 +227,6 @@ export const WORKS = [
     result: '3D kiln in a web worker',
     tone: 'sage',
     stills: [
-      'Home page hero',
       'Glaze tiles recolour every product',
       'The 3D bottle kiln',
       'Product page',
@@ -235,6 +234,7 @@ export const WORKS = [
     ],
     cover: '/shots/saggar-1.jpg',
     images: [
+      '/videos/saggar.mp4',
       '/shots/saggar-1.jpg',
       '/shots/saggar-2.jpg',
       '/shots/saggar-3.jpg',

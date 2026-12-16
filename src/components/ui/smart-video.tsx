@@ -3,6 +3,8 @@ import { asset } from '../../lib/asset';
 import { img } from '../../lib/img';
 import { MEDIA } from '../../lib/motion';
 
+const START_AHEAD = '100% 0px';
+
 export const SmartVideo = memo(function SmartVideo({
   src,
   poster,
@@ -28,7 +30,7 @@ export const SmartVideo = memo(function SmartVideo({
     const watcher = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) el.play().catch(() => undefined);
       else el.pause();
-    });
+    }, { rootMargin: START_AHEAD });
     watcher.observe(el);
     return () => {
       watcher.disconnect();

@@ -20,10 +20,6 @@ export function legacyAnchor(pathname: string): string | null {
   return null;
 }
 
-export function paperHref(slug: string): string {
-  return PAPER_PREFIX + slug;
-}
-
 export function paperSlugFromHash(hash: string): string | null {
   if (!hash.startsWith(PAPER_PREFIX)) return null;
   const slug = hash.slice(PAPER_PREFIX.length).replace(/\/$/, '');

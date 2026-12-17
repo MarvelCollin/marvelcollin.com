@@ -24,12 +24,3 @@ export function orgLogo(name: string): string | null {
   }
   return null;
 }
-
-export function preloadOrgLogos() {
-  if (typeof Image === 'undefined') return;
-  for (const [, url] of LOGOS) {
-    const pic = new Image();
-    pic.decoding = 'async';
-    pic.src = url;
-  }
-}

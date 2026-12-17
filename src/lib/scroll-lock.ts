@@ -1,7 +1,5 @@
 let holders = 0;
 
-// Blocks wheel and touch scrolling outside the open dialog. Hiding overflow on
-// the page would drop the scrollbar and re-lay out everything on open and close.
 function canScroll(target: EventTarget | null, dialog: Element): boolean {
   for (let el = target instanceof Element ? target : null; el && dialog.contains(el); el = el.parentElement) {
     if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return true;
@@ -17,10 +15,6 @@ function guard(e: Event) {
 }
 
 const OPTIONS = { capture: true, passive: false };
-
-export function isScrollLocked(): boolean {
-  return holders > 0;
-}
 
 export function lockScroll(): () => void {
   if (holders === 0) {

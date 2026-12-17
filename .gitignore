@@ -31,3 +31,4 @@ security-*/
 
 .claude/
 .vercel
+__pycache__/

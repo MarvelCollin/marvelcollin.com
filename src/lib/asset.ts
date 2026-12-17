@@ -3,7 +3,6 @@ import SIZES from '../assets/image-sizes.json';
 
 const SOURCE = new Map(Object.entries(SIZES as Record<string, { base: string }>).map(([src, s]) => [s.base, src]));
 
-// Adds ?v=<content hash> to a public file so it can be cached forever.
 export function asset(url: string): string;
 export function asset(url: string | null | undefined): string | null | undefined;
 export function asset(url: string | null | undefined) {

@@ -271,6 +271,14 @@
       1600
     ]
   },
+  "/shots/gwbridge-hero.webp": {
+    "base": "/img/shots/gwbridge-hero",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
   "/shots/hiring-system-1.png": {
     "base": "/img/shots/hiring-system-1",
     "widths": [
@@ -623,6 +631,30 @@
       1600
     ]
   },
+  "/shots/metalvlug-play.png": {
+    "base": "/img/shots/metalvlug-play",
+    "widths": [
+      400,
+      800,
+      1152
+    ]
+  },
+  "/shots/misvord-1.png": {
+    "base": "/img/shots/misvord-1",
+    "widths": [
+      400,
+      800,
+      1031
+    ]
+  },
+  "/shots/misvord-2.png": {
+    "base": "/img/shots/misvord-2",
+    "widths": [
+      400,
+      800,
+      1275
+    ]
+  },
   "/shots/model-quantization-0.png": {
     "base": "/img/shots/model-quantization-0",
     "widths": [
@@ -779,6 +811,27 @@
       400,
       800,
       1600
+    ]
+  },
+  "/shots/pomolab-1.png": {
+    "base": "/img/shots/pomolab-1",
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "/shots/pomolab-2.png": {
+    "base": "/img/shots/pomolab-2",
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "/shots/pomolab-3.png": {
+    "base": "/img/shots/pomolab-3",
+    "widths": [
+      400,
+      800
     ]
   },
   "/shots/resman-1.png": {
@@ -1045,6 +1098,20 @@
       897
     ]
   },
+  "/certs/asean-photo.webp": {
+    "base": "/img/certs/asean-photo",
+    "widths": [
+      400,
+      740
+    ]
+  },
+  "/certs/best-assistant-photo.webp": {
+    "base": "/img/certs/best-assistant-photo",
+    "widths": [
+      400,
+      429
+    ]
+  },
   "/certs/best-assistant.png": {
     "base": "/img/certs/best-assistant",
     "widths": [
@@ -1057,6 +1124,13 @@
     "widths": [
       400,
       723
+    ]
+  },
+  "/certs/medallion-photo.webp": {
+    "base": "/img/certs/medallion-photo",
+    "widths": [
+      400,
+      431
     ]
   },
   "/logos/educate.jpg": {

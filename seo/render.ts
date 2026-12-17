@@ -1,4 +1,5 @@
 import { PROFILE } from '../src/content/profile';
+import { clientOf } from '../src/lib/client';
 import type { Award, Education, HistoryItem, Paper, Project } from '../src/types/content';
 import type { SiteData } from './data';
 
@@ -7,7 +8,7 @@ const PERSON_ID = `${SITE}/#person`;
 const WEBSITE_ID = `${SITE}/#website`;
 const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const KINDS = /^(full-time|part-time|internship|freelance|contract)$/i;
-export const OG_IMAGE = '/img/og/marvel-collin-1200x630.png';
+export const OG_IMAGE = '/img/og/marvel-collin-lab-1200x630.png';
 
 export interface Page {
   path: string;
@@ -62,7 +63,7 @@ function roleHeading(e: HistoryItem): string {
 }
 
 function workIntro(w: Project): string[] {
-  const client = w.client && w.client !== 'Personal' ? ` for ${flat(w.client)}` : ' as a personal project';
+  const client = clientOf(w) ? ` for ${flat(w.client)}` : '';
   const opener = /^(a|an|the)\s/i.test(w.desc)
     ? `${w.name} is ${w.desc}, built by ${PROFILE.name}${client}`
     : `${PROFILE.name} built ${w.name}${client}. ${w.brief}`;
@@ -170,7 +171,7 @@ export function homePage(d: SiteData): Page {
   return {
     path: '/',
     title,
-    description: clip(summary(d)),
+    description: PROFILE.pitch,
     image: abs(OG_IMAGE),
     imageAlt: `${PROFILE.name}, ${PROFILE.jobTitle}`,
     type: 'profile',
@@ -197,7 +198,7 @@ export function workPage(d: SiteData, w: Project): Page {
     ['Year', w.year],
     ['Role', w.role],
     ['Stack', w.stack],
-    ['Client', w.client],
+    ['Client', clientOf(w) ?? ''],
     ['Result', w.result],
   ];
   const links = [w.live && link(w.live, 'Live site'), w.repo && link(w.repo, 'Source code')].filter(Boolean);
@@ -363,7 +364,7 @@ export function llmsFull(d: SiteData): string {
   for (const e of d.experience) out.push(`### ${e.role}`, '', `${e.where}, ${e.yr}`, '', e.note, '');
   out.push('## Projects', '');
   for (const w of d.works) {
-    out.push(`### ${w.name}`, '', `URL: ${SITE}${workPath(w)}`, `Year: ${w.year}`, `Role: ${w.role}`, `Stack: ${w.stack}`, `Client: ${w.client}`);
+    out.push(`### ${w.name}`, '', `URL: ${SITE}${workPath(w)}`, `Year: ${w.year}`, `Role: ${w.role}`, `Stack: ${w.stack}`, ...(clientOf(w) ? [`Client: ${w.client}`] : []));
     if (w.result) out.push(`Result: ${w.result}`);
     if (w.live) out.push(`Live: ${w.live}`);
     if (w.repo) out.push(`Source: ${w.repo}`);

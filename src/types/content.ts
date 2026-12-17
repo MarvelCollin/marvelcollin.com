@@ -61,6 +61,7 @@ export interface PaperPhoto {
 
 export interface Paper {
   slug: string;
+  question: string;
   title: string;
   year: string;
   authors: string[];
@@ -69,21 +70,6 @@ export interface Paper {
   repo: string;
   tags: string[];
   photos?: PaperPhoto[];
-}
-
-export interface Chapter {
-  id: string;
-  numeral: string;
-  label: string;
-  dek: string;
-  marginal: string;
-  band: boolean;
-}
-
-export interface Tone {
-  glow: string;
-  tint: string;
-  pos: string;
 }
 
 export interface ContentState {

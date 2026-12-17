@@ -15,8 +15,6 @@ function hash(files: string[]): string {
   return h.digest('hex').slice(0, 8);
 }
 
-// One short content hash per public file. A resized image shares one hash
-// built from its source and every variant, so any change gives a new URL.
 function versions(root: string): Record<string, string> {
   const pub = join(root, 'public');
   const sizes = JSON.parse(readFileSync(join(root, 'src/assets/image-sizes.json'), 'utf8')) as Sizes;

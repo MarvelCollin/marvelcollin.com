@@ -1,22 +1,22 @@
+import { Analytics } from '@vercel/analytics/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './app';
 import { ContentProvider } from './content/provider';
-import { initNavInterception } from './lib/nav';
 import { legacyAnchor } from './lib/work-link';
-
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+import { applyMotion } from './site/motion';
+import { Site } from './site/site';
 
 const anchor = legacyAnchor(location.pathname);
 if (anchor) history.replaceState(null, '', '/' + anchor);
 else if (location.pathname !== '/') history.replaceState(null, '', '/' + location.hash);
 
-initNavInterception();
+applyMotion();
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>
     <ContentProvider>
-      <App />
+      <Site />
     </ContentProvider>
+    <Analytics />
   </StrictMode>,
 );

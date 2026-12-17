@@ -1,6 +1,5 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import { seo } from './seo/plugin'
 import { assetVersions } from './seo/asset-versions'
 
@@ -36,7 +35,6 @@ function localApi(): Plugin {
   }
 }
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), assetVersions(), localApi(), seo()],
+  plugins: [react(), assetVersions(), localApi(), seo()],
 })

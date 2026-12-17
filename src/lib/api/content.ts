@@ -27,7 +27,6 @@ function toData(rows: ContentRows): ContentData {
   };
 }
 
-// Last good response, so a repeat visit renders at once while fresh data loads.
 export function cachedContent(): ContentData | null {
   try {
     const raw = localStorage.getItem(SNAPSHOT);
@@ -45,7 +44,7 @@ export async function loadContent(): Promise<ContentData> {
   try {
     localStorage.setItem(SNAPSHOT, text);
   } catch {
-    // storage full or blocked
+    return data;
   }
   return data;
 }

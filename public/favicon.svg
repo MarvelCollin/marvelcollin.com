@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="12" fill="#0a141a" />
-  <path d="M7 7h11M7 7v11M57 57H46M57 57V46" fill="none" stroke="#79b6c4" stroke-opacity="0.55" stroke-width="2" stroke-linecap="square" />
-  <path d="M16 45V19l16 15 16-15v26" fill="none" stroke="#e0a33f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Marvel Collin</title><rect width="256" height="256" rx="56" fill="#f5b81a"/><g transform="translate(128 124) scale(1.1) translate(-128 -152)"><path d="M41 196V124A52 52 0 0 1 128 85.54A52 52 0 0 1 215 124V168H181V124A18 18 0 0 0 145 124V196H111V124A18 18 0 0 0 75 124V196Z" fill="#17160f"/><path d="M198 180c0 0-20 21-20 35a20 20 0 0 0 40 0c0-14-20-35-20-35z" fill="#0055ad"/></g></svg>

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useContent } from '../content/use-content';
-import { usePaperHash, useWorkHash } from '../hooks/use-work-hash';
+import { PAPERS } from '../content/papers';
+import { useRoute } from '../hooks/use-route';
+import { HOME_TITLE, pageTitle } from '../lib/titles';
 import { Bar } from './bar';
 import { Career } from './career';
 import { Catalogue } from './catalogue';
@@ -10,6 +12,7 @@ import { useRise } from './use-rise';
 import { World } from './world';
 
 const ProjectPage = lazy(() => import('./project').then(({ ProjectPage: page }) => ({ default: page })));
+const PaperPage = lazy(() => import('./paper').then(({ PaperPage: page }) => ({ default: page })));
 
 const MOVED: Record<string, string> = { origin: 'experience', practice: 'skills', craft: 'skills', epilogue: 'contact' };
 
@@ -26,16 +29,23 @@ function Trouble() {
 
 export function Site() {
   const content = useContent();
-  const { slug, close } = useWorkHash();
-  const { slug: paper } = usePaperHash();
+  const { work, paper, close } = useRoute();
   useRise(content.works);
 
   useEffect(() => {
     const asked = location.hash.slice(1);
-    const id = paper ? `paper-${paper}` : (MOVED[asked] ?? asked);
-    if (!id || id.startsWith('/')) return;
+    const id = MOVED[asked] ?? asked;
+    if (!id) return;
     document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-  }, [paper, content.loading]);
+  }, [content.loading]);
+
+  const workName = work && content.works.find((entry) => entry.slug === work)?.name;
+  const paperTitle = paper && PAPERS.find((entry) => entry.slug === paper)?.title;
+  const name = workName || paperTitle;
+  useEffect(() => {
+    if (!work && !paper) document.title = HOME_TITLE;
+    else if (name) document.title = pageTitle(name);
+  }, [work, paper, name]);
 
   return (
     <>
@@ -49,9 +59,14 @@ export function Site() {
           <Clients />
         </World>
       </main>
-      {slug && (
+      {work && (
         <Suspense fallback={null}>
-          <ProjectPage slug={slug} onClose={close} />
+          <ProjectPage slug={work} onClose={close} />
+        </Suspense>
+      )}
+      {paper && (
+        <Suspense fallback={null}>
+          <PaperPage slug={paper} onClose={close} />
         </Suspense>
       )}
       <Trouble />

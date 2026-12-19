@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { loadEnv, type Logger, type Plugin } from 'vite';
 import { loadSiteData } from './data';
-import { homePage, llms, llmsFull, paperPage, renderHtml, sitemap, workPage } from './render';
+import { homePage, llms, llmsFull, notFound, paperPage, renderHtml, sitemap, workPage } from './render';
 
 async function emit(file: string, content: string): Promise<void> {
   await mkdir(dirname(file), { recursive: true });
@@ -30,8 +30,9 @@ export function seo(): Plugin {
         emit(join(outDir, 'sitemap.xml'), sitemap(pages)),
         emit(join(outDir, 'llms.txt'), llms(data)),
         emit(join(outDir, 'llms-full.txt'), llmsFull(data)),
+        emit(join(outDir, '404.html'), notFound(template)),
       ]);
-      logger?.info(`seo: prerendered ${pages.length} pages, sitemap.xml, llms.txt, llms-full.txt`);
+      logger?.info(`seo: prerendered ${pages.length} pages, sitemap.xml, llms.txt, llms-full.txt, 404.html`);
     },
   };
 }

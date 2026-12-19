@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { WORK_TYPES } from '../content/work-types';
 import { useContent } from '../content/use-content';
 import { useModal } from '../hooks/use-modal';
+import { navigate } from '../hooks/use-route';
 import { asset } from '../lib/asset';
 import { clientOf } from '../lib/client';
 import { img, responsive } from '../lib/img';
@@ -71,11 +72,6 @@ function Pictures({ work }: { work: Project }) {
   );
 }
 
-function openInPlace(href: string) {
-  history.replaceState(null, '', href);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
-}
-
 export function ProjectPage({ slug, onClose }: { slug: string; onClose: () => void }) {
   const { works, loading, error, refresh } = useContent();
   const box = useModal<HTMLDivElement>(onClose);
@@ -141,7 +137,7 @@ export function ProjectPage({ slug, onClose }: { slug: string; onClose: () => vo
               onClick={(event) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey) return;
                 event.preventDefault();
-                openInPlace(workHref(next.slug));
+                navigate(workHref(next.slug), { replace: true });
                 box.current?.focus();
               }}
             >

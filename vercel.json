@@ -136,16 +136,52 @@
     {
       "source": "/metalvlug/:path*",
       "destination": "https://metal-vlugmetalvlug.vercel.app/:path*"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
     }
   ],
   "redirects": [
     {
       "source": "/metalvlug",
       "destination": "/metalvlug/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/paper",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/paper/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/research",
+      "destination": "/#research",
+      "permanent": true
+    },
+    {
+      "source": "/research/",
+      "destination": "/#research",
       "permanent": true
     }
   ]

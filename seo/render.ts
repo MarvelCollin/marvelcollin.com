@@ -1,5 +1,7 @@
 import { PROFILE } from '../src/content/profile';
 import { clientOf } from '../src/lib/client';
+import { HOME_TITLE, pageTitle } from '../src/lib/titles';
+import { paperHref, workHref } from '../src/lib/work-link';
 import type { Award, Education, HistoryItem, Paper, Project } from '../src/types/content';
 import type { SiteData } from './data';
 
@@ -23,8 +25,8 @@ export interface Page {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ENTITIES[c]);
 const abs = (path: string) => (/^https?:\/\//.test(path) ? path : SITE + path);
-const workPath = (w: Project) => `/work/${w.slug}`;
-const paperPath = (p: Paper) => `/paper/${p.slug}`;
+const workPath = (w: Project) => workHref(w.slug);
+const paperPath = (p: Paper) => paperHref(p.slug);
 const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 const para = (text: string) => (text ? `<p>${esc(text)}</p>` : '');
 const unique = (items: string[]) => [...new Set(items)];
@@ -149,7 +151,7 @@ function section(title: string, items: string[]): string {
 }
 
 export function homePage(d: SiteData): Page {
-  const title = `${PROFILE.name} · Software Engineer`;
+  const title = HOME_TITLE;
   const body = [
     `<main data-seed>`,
     `<header><h1>${esc(PROFILE.name)}</h1>`,
@@ -217,7 +219,7 @@ export function workPage(d: SiteData, w: Project): Page {
   ].join('');
   return {
     path,
-    title: `${w.name} · ${PROFILE.name}`,
+    title: pageTitle(w.name),
     description: clip(`${w.name}: ${w.brief} ${w.role}. Built with ${w.stack}.`),
     image: abs(w.cover ?? OG_IMAGE),
     imageAlt: w.cover ? `${w.name} screenshot` : `${PROFILE.name}, ${PROFILE.jobTitle}`,
@@ -262,7 +264,7 @@ export function paperPage(d: SiteData, p: Paper): Page {
   ].join('');
   return {
     path,
-    title: `${p.title} · ${PROFILE.name}`,
+    title: pageTitle(p.title),
     description: clip(p.summary),
     image: abs(p.photos?.[0]?.src ?? OG_IMAGE),
     imageAlt: p.photos?.[0]?.alt ?? `${PROFILE.name}, ${PROFILE.jobTitle}`,
@@ -319,6 +321,32 @@ export function renderHtml(template: string, page: Page): string {
     `<script type="application/ld+json">${graph}</script>`,
   ].join('\n');
   return html.replace('</head>', () => `${head}\n</head>`);
+}
+
+export function notFound(template: string): string {
+  const font = /href="(\/assets\/marvel-sans-[^"]+\.woff2)"/.exec(template)?.[1];
+  const face = font ? `@font-face{font-family:"Marvel Sans";font-display:swap;font-weight:200 900;src:url("${font}") format("woff2")}` : '';
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8" />',
+    '<meta name="viewport" content="width=device-width,initial-scale=1" />',
+    '<meta name="robots" content="noindex" />',
+    `<title>${esc(pageTitle('Page not found'))}</title>`,
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
+    `<style>${face}*{box-sizing:border-box}html{background:#f5b81a;color:#17160f;font-family:"Marvel Sans",system-ui,sans-serif}body{margin:0;min-height:100svh;display:grid;place-content:center;padding:clamp(1.25rem,2.3vw,2.5rem)}h1{font-size:clamp(2.75rem,5.6vw,7rem);line-height:1;margin:0 0 1rem;letter-spacing:-0.02em}p{font-size:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);max-width:34ch;margin:0 0 1.5rem}a{color:inherit;font-weight:700;text-decoration-thickness:2px;text-underline-offset:0.3em}a:hover{text-decoration-thickness:3px}a:focus-visible{outline:3px solid #f7f5ee;outline-offset:3px}</style>`,
+    '</head>',
+    '<body>',
+    '<main>',
+    '<h1>Page not found</h1>',
+    `<p>This page is not on ${esc(PROFILE.name)}'s site. It may have moved.</p>`,
+    `<p>${link('/', 'Go to the home page')}</p>`,
+    '</main>',
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n');
 }
 
 export function sitemap(pages: Page[]): string {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Lab, Scenery } from '../lab';
+import { SERVICES_PATH } from '../content/services';
 import { workHref } from '../lib/work-link';
 import { Clip } from './clip';
 import { Contact } from './contact';
@@ -152,6 +153,7 @@ export function World({ children }: { children: ReactNode }) {
           <p>Full-stack engineer. I design, build and run web platforms, from the first screen to the Linux server.</p>
           <div className="opening-actions">
             <a className="button" href="#work">See the work</a>
+            <a className="text-button" href={SERVICES_PATH}>Services and prices</a>
             {state !== 'flat' && (
               <button type="button" className="text-button" onClick={toggleMotion}>
                 {moving ? 'Pause motion' : 'Play motion'}

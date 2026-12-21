@@ -1,6 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PROFILE } from '../content/profile';
+import { SERVICES } from '../content/services';
 import { CV_FILE, CV_PDF } from '../lib/cv';
+import { onServicePicked } from './pick';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -16,6 +18,11 @@ interface ContactProps {
 export function Contact({ onFocus, onSent }: ContactProps) {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const topic = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => onServicePicked((key) => {
+    if (topic.current) topic.current.value = key;
+  }), []);
 
   const fail = (reason = FAILED) => {
     setError(reason);
@@ -62,7 +69,16 @@ export function Contact({ onFocus, onSent }: ContactProps) {
               Email
               <input name="email" type="email" required maxLength={254} autoComplete="email" />
             </label>
-            <label className="contact-message">
+            <label className="contact-wide">
+              What do you need?
+              <select ref={topic} name="service" defaultValue="">
+                <option value="">Not sure yet</option>
+                {SERVICES.map(({ key, name }) => (
+                  <option key={key} value={key}>{name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="contact-wide">
               What are you building, and when do you need it?
               <textarea name="message" required maxLength={5000} rows={4} />
             </label>

@@ -1,13 +1,16 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useContent } from '../content/use-content';
 import { PAPERS } from '../content/papers';
+import { SERVICES_PATH } from '../content/services';
 import { useRoute } from '../hooks/use-route';
 import { HOME_TITLE, pageTitle } from '../lib/titles';
 import { Bar } from './bar';
 import { Career } from './career';
 import { Catalogue } from './catalogue';
 import { Clients } from './clients';
+import { isMoving } from './motion';
 import { Research } from './research';
+import { Services } from './services';
 import { useRise } from './use-rise';
 import { World } from './world';
 
@@ -29,8 +32,9 @@ function Trouble() {
 
 export function Site() {
   const content = useContent();
-  const { work, paper, close } = useRoute();
+  const { work, paper, spot, close } = useRoute();
   useRise(content.works);
+  const onServices = spot.startsWith(SERVICES_PATH);
 
   useEffect(() => {
     const asked = location.hash.slice(1);
@@ -39,13 +43,19 @@ export function Site() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, [content.loading]);
 
+  useEffect(() => {
+    if (!onServices) return;
+    const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById('services');
+    target?.scrollIntoView({ behavior: content.loading || !isMoving() ? 'instant' : 'smooth' });
+  }, [spot, onServices, content.loading]);
+
   const workName = work && content.works.find((entry) => entry.slug === work)?.name;
   const paperTitle = paper && PAPERS.find((entry) => entry.slug === paper)?.title;
   const name = workName || paperTitle;
   useEffect(() => {
-    if (!work && !paper) document.title = HOME_TITLE;
+    if (!work && !paper) document.title = onServices ? pageTitle('Services') : HOME_TITLE;
     else if (name) document.title = pageTitle(name);
-  }, [work, paper, name]);
+  }, [work, paper, name, onServices]);
 
   return (
     <>
@@ -57,6 +67,7 @@ export function Site() {
           <Career />
           <Research />
           <Clients />
+          <Services />
         </World>
       </main>
       {work && (

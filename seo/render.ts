@@ -1,4 +1,5 @@
 import { PROFILE } from '../src/content/profile';
+import { QUESTIONS, SERVICES, SERVICES_PATH, serviceId, STEPS } from '../src/content/services';
 import { clientOf } from '../src/lib/client';
 import { HOME_TITLE, pageTitle } from '../src/lib/titles';
 import { paperHref, workHref } from '../src/lib/work-link';
@@ -247,6 +248,72 @@ export function workPage(d: SiteData, w: Project): Page {
   };
 }
 
+export function servicesPage(d: SiteData): Page {
+  const byslug = new Map(d.works.map((w) => [w.slug, w]));
+  const offers = SERVICES.map((s) => {
+    const proof = s.proof.filter((p) => byslug.has(p.slug)).map((p) => link(workHref(p.slug), p.name));
+    return [
+      `<h3 id="${serviceId(s.key)}">${esc(s.name)}</h3>`,
+      para(s.outcome),
+      `<ul>${s.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`,
+      para(`Not included: ${s.excludes}`),
+      para(`${s.price}. ${s.time}.`),
+      proof.length ? `<p>Examples: ${proof.join(', ')}</p>` : '',
+    ].join('');
+  });
+  const body = [
+    `<main data-seed>`,
+    `<p>${link('/', PROFILE.name)} / Services</p>`,
+    `<h1>Services by ${esc(PROFILE.name)}</h1>`,
+    para('Starting prices, and a written scope agreed before work starts. One person from the first message to launch.'),
+    section('Services', offers),
+    section('How it works', STEPS.map((step) => `<strong>${esc(step.name)}</strong>${para(step.text)}`)),
+    section('Questions', QUESTIONS.map((q) => `<h3>${esc(q.question)}</h3>${para(q.answer)}`)),
+    `<footer>${contact()}</footer>`,
+    `</main>`,
+  ].join('');
+  const url = SITE + SERVICES_PATH;
+  return {
+    path: SERVICES_PATH,
+    title: pageTitle('Services and prices'),
+    description: clip(`Landing pages from $350, business websites from $800, fixes for AI-built apps from $150, WordPress rescue and monthly care by ${PROFILE.name}. Starting prices, written scope, remote.`),
+    image: abs(OG_IMAGE),
+    imageAlt: `${PROFILE.name}, ${PROFILE.jobTitle}`,
+    type: 'article',
+    body,
+    graph: [
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${url}#catalog`,
+        name: `Services by ${PROFILE.name}`,
+        url,
+        itemListElement: SERVICES.map((s) => ({
+          '@type': 'Offer',
+          url: `${url}#${serviceId(s.key)}`,
+          itemOffered: { '@type': 'Service', name: s.name, description: s.outcome, provider: { '@id': PERSON_ID }, areaServed: 'Worldwide' },
+          ...(s.priceFrom === null
+            ? {}
+            : {
+                priceSpecification: {
+                  '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification',
+                  minPrice: s.priceFrom,
+                  priceCurrency: 'USD',
+                  ...(s.unit ? { unitText: 'MONTH' } : {}),
+                },
+              }),
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: QUESTIONS.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+      },
+      breadcrumb('Services', SERVICES_PATH),
+      person(d),
+    ],
+  };
+}
+
 export function paperPage(d: SiteData, p: Paper): Page {
   const path = paperPath(p);
   const links = [p.url && link(p.url, 'Read the paper'), link(p.repo, 'Code')].filter(Boolean);
@@ -369,6 +436,10 @@ export function llms(d: SiteData): string {
     '## Research',
     '',
     ...d.papers.map((p) => `- [${p.title}](${SITE}${paperPath(p)}): ${p.authors.join(', ')}, ${p.year}.`),
+    '',
+    '## Services',
+    '',
+    ...SERVICES.map((s) => `- [${s.name}](${SITE}${SERVICES_PATH}#${serviceId(s.key)}): ${s.outcome} ${s.price}, ${s.time.toLowerCase()}.`),
     '',
     '## Experience',
     '',

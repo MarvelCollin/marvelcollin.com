@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { serviceForWork, serviceHref } from '../content/services';
 import { WORK_TYPES } from '../content/work-types';
 import { useContent } from '../content/use-content';
 import { useModal } from '../hooks/use-modal';
@@ -35,6 +36,18 @@ function Facts({ work }: { work: Project }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+function Offer({ slug }: { slug: string }) {
+  const service = serviceForWork(slug);
+  if (!service) return null;
+  return (
+    <p className="project-offer">
+      Want one like this? <a href={serviceHref(service.key)}>{service.name}</a>, {lower(service.price)}, {lower(service.time)}.
+    </p>
   );
 }
 
@@ -130,6 +143,7 @@ export function ProjectPage({ slug, onClose }: { slug: string; onClose: () => vo
             </div>
             <Facts work={work} />
           </div>
+          <Offer slug={work.slug} />
           {next && next !== work && (
             <a
               className="project-next"

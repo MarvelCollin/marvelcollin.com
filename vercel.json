@@ -32,6 +32,15 @@
       ]
     },
     {
+      "source": "/services",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-8X0iUVr1Y3PY/zn04Y9jUbxRvjQOEswOvEvJV9/Tluc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
       "source": "/index.html",
       "headers": [
         {

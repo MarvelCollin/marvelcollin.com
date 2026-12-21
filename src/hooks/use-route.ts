@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { SERVICES_PATH } from '../content/services';
+import { isMoving } from '../site/motion';
 import { HOME, isRoute, paperSlugOf, pathFromLegacyHash, workSlugOf } from '../lib/work-link';
 
 const ROUTE_CHANGE = 'routechange';
@@ -15,23 +17,36 @@ function routeLink(event: MouseEvent): URL | null {
   if (!(anchor instanceof HTMLAnchorElement) || anchor.hasAttribute('download')) return null;
   if (anchor.target && anchor.target !== '_self') return null;
   const url = new URL(anchor.href);
-  if (url.origin !== location.origin || !isRoute(url.pathname)) return null;
+  if (url.origin !== location.origin || !(isRoute(url.pathname) || url.pathname === SERVICES_PATH)) return null;
   return url.pathname === location.pathname && url.hash ? null : url;
 }
 
 export function useRoute() {
   const [path, setPath] = useState(() => location.pathname);
+  const [spot, setSpot] = useState(() => location.pathname + location.hash);
   const pushed = useRef(false);
 
   useEffect(() => {
     const sync = () => {
       if (!isRoute(location.pathname)) pushed.current = false;
       setPath(location.pathname);
+      setSpot(location.pathname + location.hash);
     };
     const onClick = (event: MouseEvent) => {
       const url = routeLink(event);
       if (!url) return;
       event.preventDefault();
+      if (url.pathname === SERVICES_PATH) {
+        if (location.pathname === SERVICES_PATH) {
+          history.replaceState(null, '', url.pathname + url.hash);
+          const target = document.getElementById(url.hash.slice(1)) ?? document.getElementById('services');
+          target?.scrollIntoView({ behavior: isMoving() ? 'smooth' : 'instant' });
+          return;
+        }
+        navigate(url.pathname + url.hash, { replace: isRoute(location.pathname) });
+        pushed.current = false;
+        return;
+      }
       const opening = !isRoute(location.pathname);
       navigate(url.pathname, { replace: !opening });
       if (opening) pushed.current = true;
@@ -39,6 +54,7 @@ export function useRoute() {
     const onHash = () => {
       const legacy = pathFromLegacyHash(location.hash);
       if (legacy) navigate(legacy + location.search, { replace: true });
+      else setSpot(location.pathname + location.hash);
     };
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', onHash);
@@ -60,5 +76,5 @@ export function useRoute() {
     navigate(HOME + location.search, { replace: true });
   }, []);
 
-  return { work: workSlugOf(path), paper: paperSlugOf(path), close };
+  return { work: workSlugOf(path), paper: paperSlugOf(path), spot, close };
 }

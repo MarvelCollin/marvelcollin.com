@@ -51,6 +51,7 @@ export async function POST(req: Request): Promise<Response> {
   const name = field(data.name, 100)?.replace(/[\r\n\t]+/g, ' ');
   const email = field(data.email, 254);
   const message = field(data.message, 5000);
+  const service = field(data.service, 60)?.replace(/[^a-z0-9-]/g, '');
   if (!name || !email || !EMAIL.test(email) || !message) return reply(400, { error: 'Please fill in your name, a valid email and a message.' });
 
   const key = process.env.RESEND_API_KEY;
@@ -65,8 +66,8 @@ export async function POST(req: Request): Promise<Response> {
         from: 'marvelcollin.com <onboarding@resend.dev>',
         to: [to],
         reply_to: email,
-        subject: `Portfolio contact from ${name}`,
-        text: `From: ${name} <${email}>\nIP: ${ip}\n\n${message}`,
+        subject: service ? `Portfolio contact from ${name} about ${service}` : `Portfolio contact from ${name}`,
+        text: `From: ${name} <${email}>\nService: ${service || 'not chosen'}\nIP: ${ip}\n\n${message}`,
       }),
       signal: AbortSignal.timeout(TIMEOUT),
     });

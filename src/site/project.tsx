@@ -9,7 +9,7 @@ import { clientOf } from '../lib/client';
 import { img, responsive } from '../lib/img';
 import { newestFirst } from '../lib/newest';
 import { workPeriod } from '../lib/period';
-import { videoOf } from '../lib/video';
+import { phoneVideo, videoOf } from '../lib/video';
 import { workHref } from '../lib/work-link';
 import type { Project } from '../types/content';
 import { isMoving } from './motion';
@@ -74,7 +74,10 @@ function Pictures({ work }: { work: Project }) {
   return (
     <div className="pictures">
       {video ? (
-        <video src={asset(video)} poster={img(work.cover, 1600)} controls muted loop playsInline autoPlay={isMoving()} preload="metadata" aria-label={`Video tour of ${work.name}`} />
+        <video key={video} poster={img(work.cover, 1600)} controls muted loop playsInline autoPlay={isMoving()} preload="metadata" aria-label={`Video tour of ${work.name}`}>
+          <source src={asset(phoneVideo(video))} media="(max-width: 900px)" type="video/mp4" />
+          <source src={asset(video)} type="video/mp4" />
+        </video>
       ) : (
         work.cover && <img {...responsive(work.cover, '94vw', 1600)} alt={`${work.name}, main screen`} />
       )}

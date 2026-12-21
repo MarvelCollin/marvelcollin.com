@@ -14,6 +14,7 @@ const VIDEOS = [
   { slug: 'underkeel', source: '05-underkeel', cardStart: 0 },
   { slug: 'hollin', source: '06-hollin', cardStart: 0 },
   { slug: 'hirple', source: '07-hirple', cardStart: 0 },
+  { slug: 'metalvlug', input: 'public/videos/metalvlug.mp4', phoneOnly: true },
 ];
 
 const H264 = ['-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart'];
@@ -24,14 +25,28 @@ function encode(args) {
 
 const args = process.argv.slice(2);
 const cardsOnly = args.includes('--cards');
+const phoneOnly = args.includes('--phone');
 const only = args.filter((arg) => !arg.startsWith('--'));
-for (const { slug, source, cardStart } of VIDEOS) {
+for (const video of VIDEOS) {
+  const { slug } = video;
   if (only.length && !only.includes(slug)) continue;
-  const input = join(SOURCES, source, 'upload', '01-video.mp4');
+  const input = video.input ?? join(SOURCES, video.source, 'upload', '01-video.mp4');
   if (!existsSync(input)) throw new Error(`Missing source video: ${input}`);
   const full = join(OUT, `${slug}.mp4`);
   const card = join(OUT, `${slug}-card.mp4`);
-  if (!cardsOnly) encode(['-i', input, '-vf', 'scale=1920:-2:flags=lanczos', ...H264, '-preset', 'slow', '-crf', '33', full]);
-  encode(['-ss', String(cardStart), '-t', '10', '-i', input, '-vf', 'scale=1280:-2:flags=lanczos', ...H264, '-preset', 'veryslow', '-crf', '33', '-maxrate', '450k', '-bufsize', '900k', card]);
-  console.log(`${slug}: full ${Math.round(statSync(full).size / 1024)} KB, card ${Math.round(statSync(card).size / 1024)} KB`);
+  const phone = join(OUT, `${slug}-phone.mp4`);
+  const sizes = [];
+  if (!cardsOnly) {
+    encode(['-i', input, '-vf', "scale='min(1280,iw)':-2:flags=lanczos", ...H264, '-preset', 'slow', '-crf', '31', phone]);
+    sizes.push(`phone ${Math.round(statSync(phone).size / 1024)} KB`);
+  }
+  if (!cardsOnly && !phoneOnly && !video.phoneOnly) {
+    encode(['-i', input, '-vf', 'scale=1920:-2:flags=lanczos', ...H264, '-preset', 'slow', '-crf', '33', full]);
+    sizes.push(`full ${Math.round(statSync(full).size / 1024)} KB`);
+  }
+  if (!phoneOnly && !video.phoneOnly) {
+    encode(['-ss', String(video.cardStart), '-t', '10', '-i', input, '-vf', 'scale=1280:-2:flags=lanczos', ...H264, '-preset', 'veryslow', '-crf', '33', '-maxrate', '450k', '-bufsize', '900k', card]);
+    sizes.push(`card ${Math.round(statSync(card).size / 1024)} KB`);
+  }
+  console.log(`${slug}: ${sizes.join(', ')}`);
 }

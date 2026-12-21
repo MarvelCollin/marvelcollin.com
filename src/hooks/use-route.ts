@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SERVICES_PATH } from '../content/services';
-import { isMoving } from '../site/motion';
+import { glide } from '../site/motion';
 import { HOME, isRoute, paperSlugOf, pathFromLegacyHash, workSlugOf } from '../lib/work-link';
 
 const ROUTE_CHANGE = 'routechange';
@@ -39,8 +39,7 @@ export function useRoute() {
       if (url.pathname === SERVICES_PATH) {
         if (location.pathname === SERVICES_PATH) {
           history.replaceState(null, '', url.pathname + url.hash);
-          const target = document.getElementById(url.hash.slice(1)) ?? document.getElementById('services');
-          target?.scrollIntoView({ behavior: isMoving() ? 'smooth' : 'instant' });
+          glide(document.getElementById(url.hash.slice(1)) ?? document.getElementById('services'));
           return;
         }
         navigate(url.pathname + url.hash, { replace: isRoute(location.pathname) });

@@ -8,7 +8,7 @@ import { Bar } from './bar';
 import { Career } from './career';
 import { Catalogue } from './catalogue';
 import { Clients } from './clients';
-import { isMoving } from './motion';
+import { glide } from './motion';
 import { Research } from './research';
 import { Services } from './services';
 import { useRise } from './use-rise';
@@ -46,7 +46,8 @@ export function Site() {
   useEffect(() => {
     if (!onServices) return;
     const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById('services');
-    target?.scrollIntoView({ behavior: content.loading || !isMoving() ? 'instant' : 'smooth' });
+    if (content.loading) target?.scrollIntoView({ behavior: 'instant' });
+    else glide(target);
   }, [spot, onServices, content.loading]);
 
   const workName = work && content.works.find((entry) => entry.slug === work)?.name;

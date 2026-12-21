@@ -89,7 +89,9 @@ export function World({ children }: { children: ReactNode }) {
       setState('flat');
     };
 
-    import('../lab')
+    const height = () => frame.clientHeight || 1;
+    const hidden = () => stage(world.current, height()).covered;
+    const boot = () => import('../lab')
       .then(({ createLab }) => {
         if (gone) return null;
         return createLab(surface, {
@@ -119,8 +121,23 @@ export function World({ children }: { children: ReactNode }) {
         console.error(error);
         flatten();
       });
+
+    let started = false;
+    const pages = new MutationObserver(() => wake());
+    const wake = () => {
+      if (started || gone || hidden()) return;
+      started = true;
+      window.removeEventListener('scroll', wake);
+      pages.disconnect();
+      void boot();
+    };
+    window.addEventListener('scroll', wake, { passive: true });
+    pages.observe(document.documentElement, { attributes: true, attributeFilter: ['data-reading'] });
+    requestAnimationFrame(wake);
     return () => {
       gone = true;
+      window.removeEventListener('scroll', wake);
+      pages.disconnect();
       window.removeEventListener('scroll', scene);
       lab.current?.dispose();
       lab.current = null;

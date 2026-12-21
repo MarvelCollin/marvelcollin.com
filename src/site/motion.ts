@@ -11,6 +11,12 @@ export function prefersMotion(): boolean {
   }
 }
 
+export function glide(target: Element | null): void {
+  if (!target) return;
+  const far = Math.abs(target.getBoundingClientRect().top) > innerHeight * 2;
+  target.scrollIntoView({ behavior: far || !isMoving() ? 'instant' : 'smooth' });
+}
+
 export function isMoving(): boolean {
   return document.documentElement.dataset.motion !== 'off';
 }

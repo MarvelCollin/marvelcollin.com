@@ -1183,5 +1183,53 @@
       400,
       640
     ]
+  },
+  "/shots/basely-1.jpg": {
+    "base": "/img/shots/basely-1",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/basely-2.jpg": {
+    "base": "/img/shots/basely-2",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/basely-3.jpg": {
+    "base": "/img/shots/basely-3",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/basely-4.jpg": {
+    "base": "/img/shots/basely-4",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/basely-5.jpg": {
+    "base": "/img/shots/basely-5",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "/shots/basely-6.jpg": {
+    "base": "/img/shots/basely-6",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
   }
 }

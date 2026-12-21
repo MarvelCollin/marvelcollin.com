@@ -211,6 +211,7 @@ export const SERVICES: Service[] = [
     price: 'Priced after a call',
     priceFrom: null,
     proof: [
+      { slug: 'basely', name: 'Basely' },
       { slug: 'hiring-system', name: 'Hiring System' },
       { slug: 'itel', name: 'NRX' },
       { slug: 'polaris', name: 'Sahabat Sentarum Shop App' },
@@ -267,6 +268,7 @@ const WORK_SERVICE: Record<string, string> = {
   loosenut: 'business-website',
   saggar: 'business-website',
   'kain-studio': 'business-website',
+  basely: 'custom-app',
   itel: 'custom-app',
   'hiring-system': 'custom-app',
   polaris: 'custom-app',

@@ -1,4 +1,5 @@
 export const WORK_TYPES: Record<string, string> = {
+  basely: 'Web development · ERP · UI/UX',
   'hiring-system': 'Web development · AI',
   itel: 'Web development',
   polaris: 'Web development',

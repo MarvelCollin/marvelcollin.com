@@ -6,6 +6,7 @@ import type { Plugin } from 'vite';
 const ID = 'virtual:asset-versions';
 const RESOLVED = '\0' + ID;
 const DIRS = ['shots', 'certs', 'logos', 'me', 'cv', 'videos'];
+const ICON_LINK = /href="\/(favicon\.ico|favicon-96\.png|favicon\.svg|apple-touch-icon\.png|site\.webmanifest)"/g;
 
 type Sizes = Record<string, { base: string; widths: number[] }>;
 
@@ -43,6 +44,9 @@ export function assetVersions(): Plugin {
     },
     load(id) {
       return id === RESOLVED ? `export default ${JSON.stringify(versions(root))};` : undefined;
+    },
+    transformIndexHtml(html) {
+      return html.replace(ICON_LINK, (_, file: string) => `href="/${file}?v=${hash([join(root, 'public', file)])}"`);
     },
   };
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PROFILE } from '../content/profile';
-import { SERVICES } from '../content/services';
+import { CHOICES } from '../content/services';
 import { CV_FILE, CV_PDF } from '../lib/cv';
 import { onServicePicked } from './pick';
 
@@ -73,7 +73,7 @@ export function Contact({ onFocus, onSent }: ContactProps) {
               What do you need?
               <select ref={topic} name="service" defaultValue="">
                 <option value="">Not sure yet</option>
-                {SERVICES.map(({ key, name }) => (
+                {CHOICES.map(({ key, name }) => (
                   <option key={key} value={key}>{name}</option>
                 ))}
               </select>

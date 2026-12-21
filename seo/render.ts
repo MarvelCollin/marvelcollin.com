@@ -257,8 +257,13 @@ export function servicesPage(d: SiteData): Page {
       para(s.outcome),
       `<ul>${s.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`,
       para(`Not included: ${s.excludes}`),
-      para(`${s.price}. ${s.time}.`),
+      s.tiers
+        ? `<ul>${s.tiers.map((t) => `<li><strong>${esc(t.name)}</strong>: ${esc(t.price)}, ${esc(t.time.toLowerCase())}. ${esc(t.adds.join('. '))}. Like ${link(workHref(t.example.slug), t.example.name)}.</li>`).join('')}</ul>`
+        : para(`${s.price}. ${s.time}.`),
       proof.length ? `<p>Examples: ${proof.join(', ')}</p>` : '',
+      s.media.kind === 'report'
+        ? `<h4>${esc(s.media.title)}</h4><ul>${s.media.findings.map((f) => `<li>${esc(f.level)}: ${esc(f.problem)} Fixed: ${esc(f.fix)}</li>`).join('')}</ul>${para(s.media.note)}`
+        : para(s.media.caption),
     ].join('');
   });
   const body = [
@@ -276,7 +281,7 @@ export function servicesPage(d: SiteData): Page {
   return {
     path: SERVICES_PATH,
     title: pageTitle('Services and prices'),
-    description: clip(`Landing pages from $350, business websites from $800, fixes for AI-built apps from $150, WordPress rescue and monthly care by ${PROFILE.name}. Starting prices, written scope, remote.`),
+    description: clip(`Landing pages from $245 (3D from $630), business websites from $560, fixes for AI-built apps from $105, WordPress rescue and monthly care by ${PROFILE.name}. Starting prices, written scope, remote.`),
     image: abs(OG_IMAGE),
     imageAlt: `${PROFILE.name}, ${PROFILE.jobTitle}`,
     type: 'article',
@@ -287,7 +292,7 @@ export function servicesPage(d: SiteData): Page {
         '@id': `${url}#catalog`,
         name: `Services by ${PROFILE.name}`,
         url,
-        itemListElement: SERVICES.map((s) => ({
+        itemListElement: SERVICES.flatMap((s) => (s.tiers ? s.tiers.map((t) => ({ ...s, name: `${s.name}, ${t.name}`, priceFrom: t.priceFrom as number | null })) : [s])).map((s) => ({
           '@type': 'Offer',
           url: `${url}#${serviceId(s.key)}`,
           itemOffered: { '@type': 'Service', name: s.name, description: s.outcome, provider: { '@id': PERSON_ID }, areaServed: 'Worldwide' },

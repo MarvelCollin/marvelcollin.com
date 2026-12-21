@@ -3,6 +3,27 @@ export interface Proof {
   name: string;
 }
 
+export interface Finding {
+  level: string;
+  tone: 'critical' | 'high' | 'medium' | 'done';
+  problem: string;
+  fix: string;
+}
+
+export type Media =
+  | { kind: 'work'; slug: string; caption: string }
+  | { kind: 'report'; title: string; findings: Finding[]; note: string; source?: { label: string; href: string } };
+
+export interface Tier {
+  key: string;
+  name: string;
+  price: string;
+  priceFrom: number;
+  time: string;
+  adds: string[];
+  example: Proof;
+}
+
 export interface Service {
   key: string;
   name: string;
@@ -14,6 +35,9 @@ export interface Service {
   priceFrom: number | null;
   unit?: 'month';
   proof: Proof[];
+  media: Media;
+  tiers?: Tier[];
+  review?: boolean;
 }
 
 export const SERVICES_PATH = '/services';
@@ -28,16 +52,37 @@ export const SERVICES: Service[] = [
       'Copy written with you, in plain words',
       'Fast on phones and set up for Google',
       'A form or booking button that reaches your inbox',
-      'Domain and hosting set up in your name, with visitor stats',
+      'A free address on my domain, or your own domain connected',
+      'Hosting set up, with visitor stats',
     ],
     excludes: 'Logo design and paid ads.',
-    time: '7 to 10 days',
-    price: 'From $350',
-    priceFrom: 350,
+    time: '5 to 7 days',
+    price: 'From $245',
+    priceFrom: 245,
     proof: [
       { slug: 'sahabat-sentarum-landing', name: 'Sahabat Sentarum Website' },
-      { slug: 'hollin', name: 'Hollin' },
-      { slug: 'underkeel', name: 'Underkeel' },
+      { slug: 'hirple', name: 'Hirple' },
+    ],
+    media: { kind: 'work', slug: 'hollin', caption: 'Hollin, a landing page with a 3D spring you can press.' },
+    tiers: [
+      {
+        key: 'landing-page-standard',
+        name: 'Standard',
+        price: 'From $245',
+        priceFrom: 245,
+        time: '5 to 7 days',
+        adds: ['A clean, custom layout', 'Photos, icons and light scroll motion'],
+        example: { slug: 'underkeel', name: 'Underkeel' },
+      },
+      {
+        key: 'landing-page-3d',
+        name: '3D',
+        price: 'From $630',
+        priceFrom: 630,
+        time: '10 to 15 days',
+        adds: ['A 3D product or scene visitors can turn, press or explore', 'Motion that follows the scroll'],
+        example: { slug: 'hollin', name: 'Hollin' },
+      },
     ],
   },
   {
@@ -48,18 +93,20 @@ export const SERVICES: Service[] = [
       'Up to 6 pages, on WordPress, Shopify or custom code, your choice',
       'Change text and photos yourself, no code',
       'Bookings, forms or an online shop when you need them',
-      'Domain, hosting, speed, search basics and backups set up',
+      'A free address on my domain, or your own domain connected',
+      'Hosting, speed, search basics and backups set up',
       'A short video on how to update it',
     ],
     excludes: 'Product photos and writing every page from scratch.',
-    time: '2 to 3 weeks',
-    price: 'From $800',
-    priceFrom: 800,
+    time: '10 to 15 days',
+    price: 'From $560',
+    priceFrom: 560,
     proof: [
       { slug: 'gwbridge', name: 'GW Bridge' },
       { slug: 'glut', name: 'Glut Sauna & Kaltbad' },
       { slug: 'loosenut', name: 'Loosenut Bike Clinic' },
     ],
+    media: { kind: 'work', slug: 'glut', caption: 'Glut Sauna & Kaltbad, a WordPress site with bookings.' },
   },
   {
     key: 'app-rescue',
@@ -73,10 +120,22 @@ export const SERVICES: Service[] = [
       'Notes on everything that changed',
     ],
     excludes: 'Rebuilding the app from zero.',
-    time: '2 to 7 days',
-    price: 'From $150',
-    priceFrom: 150,
+    time: '1 to 5 days',
+    price: 'From $105',
+    priceFrom: 105,
     proof: [],
+    media: {
+      kind: 'report',
+      title: 'Example findings: an AI-built app',
+      findings: [
+        { level: 'Critical', tone: 'critical', problem: 'Anyone can read the whole user table, because row level security is off.', fix: 'Access rules on every table, tested as a logged-out visitor.' },
+        { level: 'Critical', tone: 'critical', problem: 'The secret database key is shipped to the browser.', fix: 'Key moved to the server, the old key revoked.' },
+        { level: 'High', tone: 'high', problem: 'Sign-in accepts unlimited password guesses.', fix: 'Rate limits on sign-in and password reset.' },
+        { level: 'Medium', tone: 'medium', problem: 'Checkout trusts the price sent by the browser.', fix: 'Price checked on the server against the product.' },
+      ],
+      note: 'In May 2025, 170 of 1,645 scanned Lovable apps let anyone read personal data.',
+      source: { label: 'CVE-2025-48757', href: 'https://nvd.nist.gov/vuln/detail/CVE-2025-48757' },
+    },
   },
   {
     key: 'wordpress-rescue',
@@ -90,10 +149,22 @@ export const SERVICES: Service[] = [
       'A report of what was found',
     ],
     excludes: 'A redesign of the site.',
-    time: '1 to 5 days',
-    price: 'From $120',
-    priceFrom: 120,
+    review: true,
+    time: '1 to 4 days',
+    price: 'From $85',
+    priceFrom: 85,
     proof: [],
+    media: {
+      kind: 'report',
+      title: 'Example findings: a hacked WordPress site',
+      findings: [
+        { level: 'Critical', tone: 'critical', problem: 'A PHP file hidden in the uploads folder lets the attacker back in.', fix: 'Back door removed, PHP blocked in uploads.' },
+        { level: 'Critical', tone: 'critical', problem: 'An admin account you never created.', fix: 'Unknown users removed, every password reset.' },
+        { level: 'High', tone: 'high', problem: 'Thousands of spam pages showing up in Google.', fix: 'Spam deleted, removal asked for in Search Console.' },
+        { level: 'Medium', tone: 'medium', problem: 'PHP 7.4, without security fixes since November 2022.', fix: 'PHP 8.3, with every plugin tested on it.' },
+      ],
+      note: 'A hacked site can be flagged by Google and lose its search traffic until it is clean.',
+    },
   },
   {
     key: 'care-plan',
@@ -108,10 +179,21 @@ export const SERVICES: Service[] = [
     ],
     excludes: 'New pages and new features, quoted on their own.',
     time: 'Billed monthly',
-    price: 'From $50 a month',
-    priceFrom: 50,
+    price: 'From $35 a month',
+    priceFrom: 35,
     unit: 'month',
     proof: [],
+    media: {
+      kind: 'report',
+      title: 'Example monthly report',
+      findings: [
+        { level: 'Uptime', tone: 'done', problem: '99.98%. One 6-minute outage, caught by an alert.', fix: 'Cause found and fixed.' },
+        { level: 'Updates', tone: 'done', problem: '14 plugin and core updates waiting.', fix: 'Applied on a copy first, then live.' },
+        { level: 'Backups', tone: 'done', problem: '30 daily backups kept off the server.', fix: 'One restore tested end to end.' },
+        { level: 'Changes', tone: 'done', problem: '3 text and image changes asked for.', fix: 'All three made.' },
+      ],
+      note: 'Your report shows your own numbers.',
+    },
   },
   {
     key: 'custom-app',
@@ -125,7 +207,7 @@ export const SERVICES: Service[] = [
       'Tests, deployment and handover',
     ],
     excludes: 'Hosting fees and paid third-party services.',
-    time: 'From 4 weeks',
+    time: 'From 3 weeks',
     price: 'Priced after a call',
     priceFrom: null,
     proof: [
@@ -133,6 +215,7 @@ export const SERVICES: Service[] = [
       { slug: 'itel', name: 'NRX' },
       { slug: 'polaris', name: 'Sahabat Sentarum Shop App' },
     ],
+    media: { kind: 'work', slug: 'hiring-system', caption: 'Hiring System, AI screening that took CV review from about a week to one day.' },
   },
 ];
 
@@ -154,7 +237,7 @@ export const QUESTIONS = [
   },
   {
     question: 'Do I need my own domain and hosting?',
-    answer: 'No. I can register them in your name and set them up, or connect the ones you already have. Domain and hosting fees go to the provider, not to me.',
+    answer: 'No. Your site can live on a free address on my domain, such as yourbusiness.marvelcollin.com. If you want your own domain, buy it from any registrar and I connect it for you.',
   },
   {
     question: 'Do you write the text too?',
@@ -197,3 +280,12 @@ export function serviceForWork(slug: string): Service | undefined {
   const key = WORK_SERVICE[slug];
   return key ? SERVICES.find((service) => service.key === key) : undefined;
 }
+
+export interface Choice {
+  key: string;
+  name: string;
+}
+
+export const CHOICES: Choice[] = SERVICES.flatMap((service) =>
+  service.tiers ? service.tiers.map((tier) => ({ key: tier.key, name: `${service.name}, ${tier.name}` })) : [{ key: service.key, name: service.name }],
+);

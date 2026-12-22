@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useContent } from '../content/use-content';
 import { PAPERS } from '../content/papers';
 import { SERVICES_PATH } from '../content/services';
@@ -9,13 +9,12 @@ import { Career } from './career';
 import { Catalogue } from './catalogue';
 import { Clients } from './clients';
 import { glide } from './motion';
+import { PaperPage } from './paper';
+import { ProjectPage } from './project';
 import { Research } from './research';
 import { Services } from './services';
 import { useRise } from './use-rise';
 import { World } from './world';
-
-const ProjectPage = lazy(() => import('./project').then(({ ProjectPage: page }) => ({ default: page })));
-const PaperPage = lazy(() => import('./paper').then(({ PaperPage: page }) => ({ default: page })));
 
 const MOVED: Record<string, string> = { origin: 'experience', practice: 'skills', craft: 'skills', epilogue: 'contact' };
 
@@ -71,16 +70,8 @@ export function Site() {
           <Services />
         </World>
       </main>
-      {work && (
-        <Suspense fallback={null}>
-          <ProjectPage slug={work} onClose={close} />
-        </Suspense>
-      )}
-      {paper && (
-        <Suspense fallback={null}>
-          <PaperPage slug={paper} onClose={close} />
-        </Suspense>
-      )}
+      {work && <ProjectPage slug={work} onClose={close} />}
+      {paper && <PaperPage slug={paper} onClose={close} />}
       <Trouble />
     </>
   );

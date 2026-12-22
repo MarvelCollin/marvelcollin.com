@@ -1231,5 +1231,37 @@
       800,
       1440
     ]
+  },
+  "/shots/basely-app-accounting.jpg": {
+    "base": "/img/shots/basely-app-accounting",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "/shots/basely-app-crm.jpg": {
+    "base": "/img/shots/basely-app-crm",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "/shots/basely-app-pos.jpg": {
+    "base": "/img/shots/basely-app-pos",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "/shots/basely-app-today.jpg": {
+    "base": "/img/shots/basely-app-today",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
   }
 }

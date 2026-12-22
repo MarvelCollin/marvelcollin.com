@@ -1,8 +1,11 @@
-import { QUESTIONS, SERVICES, serviceId, STEPS, type Media, type Service, type Tier } from '../content/services';
+import { useState } from 'react';
+import { QUESTIONS, SERVICES, serviceId, STEPS, type Media, type Service, type Showcase, type Tier } from '../content/services';
 import { useContent } from '../content/use-content';
+import { responsive } from '../lib/img';
 import { videoOf } from '../lib/video';
 import { workHref } from '../lib/work-link';
 import { Clip } from './clip';
+import { Peek } from './peek';
 import { pickService } from './pick';
 
 const REVIEW = {
@@ -10,7 +13,6 @@ const REVIEW = {
   name: 'Thomas Kasal',
   where: 'JOINENJOY, Berlin',
 };
-
 
 function Report({ media }: { media: Extract<Media, { kind: 'report' }> }) {
   return (
@@ -52,8 +54,59 @@ function Shot({ slug, caption }: { slug: string; caption: string }) {
   );
 }
 
+function Build({ media }: { media: Showcase }) {
+  const { works } = useContent();
+  const [picked, setPicked] = useState<string | null>(null);
+  const work = works.find((entry) => entry.slug === media.slug);
+  const shot = media.shots.find(({ src }) => src === picked);
+  const video = work && videoOf(work);
+  const cover = work?.cover ?? media.shots[0].src;
+  const views = [...(video ? [{ src: null, cover, caption: 'Video tour' }] : []), ...media.shots.map((entry) => ({ ...entry, cover: entry.src }))];
+  return (
+    <figure className="report build">
+      <figcaption>
+        <span className="build-name">{media.name}</span>
+        {media.title}
+      </figcaption>
+      <div className="build-stage">
+        <Clip key={picked ?? 'tour'} cover={shot?.src ?? cover} video={shot ? undefined : video} sizes="(max-width: 900px) 92vw, 52vw" alt={`${media.name}, ${shot?.caption ?? 'video tour'}`} />
+      </div>
+      <ul className="build-views" aria-label={`Screens of ${media.name}`}>
+        {views.map((view) => (
+          <li key={view.caption}>
+            <button type="button" aria-pressed={view.src === (shot?.src ?? null)} onClick={() => setPicked(view.src)}>
+              <img {...responsive(view.cover, '(max-width: 640px) 36vw, 10vw', 400)} alt="" loading="lazy" decoding="async" />
+              <span>{view.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="build-line">{media.line}</p>
+      <dl className="build-parts">
+        {media.parts.map(({ name, text }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="build-links">
+        {media.links.map(({ label, href }) =>
+          href.startsWith('/') ? (
+            <a key={href} href={href}>{label}</a>
+          ) : (
+            <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+          ),
+        )}
+      </p>
+      <p className="report-note">{media.note}</p>
+    </figure>
+  );
+}
+
 function Visual({ media }: { media: Media }) {
-  return media.kind === 'work' ? <Shot slug={media.slug} caption={media.caption} /> : <Report media={media} />;
+  if (media.kind === 'work') return <Shot slug={media.slug} caption={media.caption} />;
+  return media.kind === 'build' ? <Build media={media} /> : <Report media={media} />;
 }
 
 function Proof({ service }: { service: Service }) {
@@ -63,7 +116,7 @@ function Proof({ service }: { service: Service }) {
       <span>Examples:</span>{' '}
       {service.proof.map(({ slug, name }, i) => (
         <span key={slug}>
-          <a href={workHref(slug)}>{name}</a>
+          <a href={workHref(slug)} data-peek={slug}>{name}</a>
           {i < service.proof.length - 1 ? ', ' : ''}
         </span>
       ))}
@@ -85,7 +138,7 @@ function Tiers({ service, tiers }: { service: Service; tiers: Tier[] }) {
             ))}
           </ul>
           <p className="tier-example">
-            Like <a href={workHref(tier.example.slug)}>{tier.example.name}</a>
+            Like <a href={workHref(tier.example.slug)} data-peek={tier.example.slug}>{tier.example.name}</a>
           </p>
           <a className="button" href="#contact" onClick={() => pickService(tier.key)}>
             Ask about this<span className="unseen">: {service.name}, {tier.name}</span>
@@ -123,6 +176,11 @@ function Offer({ service }: { service: Service }) {
         </ul>
         <p className="service-excludes">Not included: {service.excludes.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase())}.</p>
       </div>
+      {service.second && (
+        <div className="service-second">
+          <Shot slug={service.second.slug} caption={service.second.caption} />
+        </div>
+      )}
       {service.tiers ? (
         <Tiers service={service} tiers={service.tiers} />
       ) : (
@@ -172,6 +230,7 @@ export function Services() {
           </details>
         ))}
       </div>
+      <Peek />
     </section>
   );
 }

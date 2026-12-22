@@ -263,7 +263,10 @@ export function servicesPage(d: SiteData): Page {
       proof.length ? `<p>Examples: ${proof.join(', ')}</p>` : '',
       s.media.kind === 'report'
         ? `<h4>${esc(s.media.title)}</h4><ul>${s.media.findings.map((f) => `<li>${esc(f.level)}: ${esc(f.problem)} Fixed: ${esc(f.fix)}</li>`).join('')}</ul>${para(s.media.note)}`
-        : para(s.media.caption),
+        : s.media.kind === 'build'
+          ? `<h4>${esc(s.media.name)}: ${esc(s.media.title)}</h4>${para(s.media.line)}<ul>${s.media.parts.map((p) => `<li>${esc(p.name)}: ${esc(p.text)}</li>`).join('')}</ul><p>${s.media.links.map((l) => link(l.href, l.label)).join(', ')}</p>${para(s.media.note)}`
+          : para(s.media.caption),
+      s.second ? para(s.second.caption) : '',
     ].join('');
   });
   const body = [

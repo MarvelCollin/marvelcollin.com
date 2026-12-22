@@ -10,7 +10,20 @@ export interface Finding {
   fix: string;
 }
 
+export interface Showcase {
+  kind: 'build';
+  slug: string;
+  name: string;
+  title: string;
+  line: string;
+  shots: { src: string; caption: string }[];
+  parts: { name: string; text: string }[];
+  links: { label: string; href: string }[];
+  note: string;
+}
+
 export type Media =
+  | Showcase
   | { kind: 'work'; slug: string; caption: string }
   | { kind: 'report'; title: string; findings: Finding[]; note: string; source?: { label: string; href: string } };
 
@@ -36,6 +49,7 @@ export interface Service {
   unit?: 'month';
   proof: Proof[];
   media: Media;
+  second?: { slug: string; caption: string };
   tiers?: Tier[];
   review?: boolean;
 }
@@ -198,7 +212,7 @@ export const SERVICES: Service[] = [
   {
     key: 'custom-app',
     name: 'Custom web app',
-    outcome: 'Dashboards, portals, booking systems and AI features built around how your team works.',
+    outcome: 'Dashboards, portals, ERPs, booking systems and AI features built around how your team works.',
     includes: [
       'A planning call and a written scope',
       'Design, frontend, backend and database',
@@ -216,7 +230,32 @@ export const SERVICES: Service[] = [
       { slug: 'itel', name: 'NRX' },
       { slug: 'polaris', name: 'Sahabat Sentarum Shop App' },
     ],
-    media: { kind: 'work', slug: 'hiring-system', caption: 'Hiring System, AI screening that took CV review from about a week to one day.' },
+    media: {
+      kind: 'build',
+      slug: 'basely',
+      name: 'Basely',
+      title: 'An ERP for a coffee roastery, 19 apps in one set of books',
+      line: 'Sales, stock, roasting, invoices and payslips all post to the same ledger, so every total matches the books.',
+      shots: [
+        { src: '/shots/basely-app-today.jpg', caption: 'What needs you today' },
+        { src: '/shots/basely-app-pos.jpg', caption: 'Coffee bar register' },
+        { src: '/shots/basely-app-accounting.jpg', caption: 'A paid invoice' },
+        { src: '/shots/basely-app-crm.jpg', caption: 'Sales pipeline' },
+      ],
+      parts: [
+        { name: 'Sales', text: 'CRM pipeline, quotations and a coffee bar register with cash sessions' },
+        { name: 'Operations', text: 'Purchasing, stock in two warehouses and roasting orders' },
+        { name: 'Finance', text: 'Invoices, vendor bills, PPN 11% and reports that balance' },
+        { name: 'People', text: 'Attendance kiosk, leave, expenses and payroll' },
+        { name: 'Roles', text: 'Each person sees only the apps their job needs' },
+      ],
+      links: [
+        { label: 'Try the live demo', href: 'https://basely-one.vercel.app' },
+        { label: 'See how it was built', href: '/work/basely' },
+      ],
+      note: 'A demo with made-up data. One-click sign-in, nothing to install.',
+    },
+    second: { slug: 'hiring-system', caption: 'Hiring System, AI screening that took CV review from about a week to one day.' },
   },
 ];
 

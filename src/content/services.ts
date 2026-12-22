@@ -55,7 +55,7 @@ export interface Service {
   unit?: 'month';
   proof: Proof[];
   media: Media;
-  second?: { slug: string; caption: string };
+  more?: { slug: string; name: string; caption: string }[];
   tiers?: Tier[];
   review?: boolean;
 }
@@ -277,7 +277,11 @@ export const SERVICES: Service[] = [
       ],
       note: 'A demo with made-up data. One-click sign-in, nothing to install.',
     },
-    second: { slug: 'hiring-system', caption: 'Hiring System, AI screening that took CV review from about a week to one day.' },
+    more: [
+      { slug: 'hiring-system', name: 'Hiring System', caption: 'AI screening that took CV review from about a week to one day.' },
+      { slug: 'itel', name: 'NRX', caption: 'Compliance frameworks, evidence and audits in one workspace.' },
+      { slug: 'polaris', name: 'Sahabat Sentarum Shop App', caption: 'Point of sale, stock and debts for one shop, in the browser.' },
+    ],
   },
 ];
 

@@ -271,7 +271,7 @@ export function servicesPage(d: SiteData): Page {
         : s.media.kind === 'build'
           ? `<h4>${esc(s.media.name)}: ${esc(s.media.title)}</h4>${para(s.media.line)}<ul>${s.media.parts.map((p) => `<li>${esc(p.name)}: ${esc(p.text)}</li>`).join('')}</ul><p>${s.media.links.map((l) => link(l.href, l.label)).join(', ')}</p>${para(s.media.note)}`
           : para(s.media.caption),
-      s.second ? para(s.second.caption) : '',
+      s.more ? `<ul>${s.more.map((m) => `<li>${link(workHref(m.slug), m.name)}: ${esc(m.caption)}</li>`).join('')}</ul>` : '',
     ].join('');
   });
   const body = [

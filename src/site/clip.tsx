@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { asset } from '../lib/asset';
 import { responsive } from '../lib/img';
-import { cardVideo } from '../lib/video';
+import { cardVideo, phoneVideo } from '../lib/video';
 import { isMoving, onMotionChange } from './motion';
 
 interface ClipProps {
@@ -10,9 +10,10 @@ interface ClipProps {
   sizes: string;
   alt: string;
   eager?: boolean;
+  whole?: boolean;
 }
 
-export function Clip({ cover, video, sizes, alt, eager = false }: ClipProps) {
+export function Clip({ cover, video, sizes, alt, eager = false, whole = false }: ClipProps) {
   const player = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export function Clip({ cover, video, sizes, alt, eager = false }: ClipProps) {
   return (
     <span className="clip" data-video={video ? true : undefined}>
       <img {...responsive(cover, sizes)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-      {video && <video ref={player} src={asset(cardVideo(video))} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
+      {video && <video ref={player} src={asset(whole ? phoneVideo(video) : cardVideo(video))} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
     </span>
   );
 }

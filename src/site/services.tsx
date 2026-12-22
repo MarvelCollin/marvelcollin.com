@@ -57,6 +57,21 @@ function Shot({ slug, caption }: { slug: string; caption?: string }) {
   );
 }
 
+function More({ slug, name, caption }: { slug: string; name: string; caption: string }) {
+  const { works } = useContent();
+  const work = works.find((entry) => entry.slug === slug);
+  if (!work?.cover) return null;
+  return (
+    <li>
+      <a href={workHref(slug)}>
+        <Clip cover={work.cover} video={videoOf(work)} sizes="(max-width: 640px) 92vw, 31vw" alt="" />
+        <strong>{name}</strong>
+      </a>
+      <p>{caption}</p>
+    </li>
+  );
+}
+
 function Build({ media }: { media: Showcase }) {
   const { works } = useContent();
   const [picked, setPicked] = useState<string | null>(null);
@@ -72,7 +87,7 @@ function Build({ media }: { media: Showcase }) {
         {media.title}
       </figcaption>
       <div className="build-stage">
-        <Clip key={picked ?? 'tour'} cover={shot?.src ?? cover} video={shot ? undefined : video} sizes="(max-width: 900px) 92vw, 52vw" alt={`${media.name}, ${shot?.caption ?? 'video tour'}`} />
+        <Clip key={picked ?? 'tour'} cover={shot?.src ?? cover} video={shot ? undefined : video} whole sizes="(max-width: 900px) 92vw, 52vw" alt={`${media.name}, ${shot?.caption ?? 'video tour'}`} />
       </div>
       <ul className="build-views" aria-label={`Screens of ${media.name}`}>
         {views.map((view) => (
@@ -187,10 +202,12 @@ function Offer({ service }: { service: Service }) {
         </ul>
         <p className="service-excludes">Not included: {service.excludes.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase())}.</p>
       </div>
-      {service.second && (
-        <div className="service-second">
-          <Shot slug={service.second.slug} caption={service.second.caption} />
-        </div>
+      {service.more && (
+        <ul className="service-more">
+          {service.more.map((entry) => (
+            <More key={entry.slug} {...entry} />
+          ))}
+        </ul>
       )}
       {service.tiers ? (
         <Tiers service={service} tiers={service.tiers} />

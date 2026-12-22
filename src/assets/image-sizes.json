@@ -1263,5 +1263,21 @@
       800,
       1600
     ]
+  },
+  "/shots/polaris-2.png": {
+    "base": "/img/shots/polaris-2",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "/shots/polaris-3.png": {
+    "base": "/img/shots/polaris-3",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
   }
 }

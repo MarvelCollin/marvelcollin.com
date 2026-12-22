@@ -1059,7 +1059,7 @@ a {
     "what media"
     "terms media"
     "includes media"
-    "second media";
+    ". media";
   grid-template-rows: auto auto auto 1fr;
   gap: 2rem clamp(2rem, 4vw, 5rem);
   padding-block: clamp(2rem, 3.5vw, 3.25rem);
@@ -1082,6 +1082,10 @@ a {
   top: 5.5rem;
 }
 
+.service:has(.service-more) .service-media {
+  position: static;
+}
+
 .service-includes {
   grid-area: includes;
 }
@@ -1090,9 +1094,40 @@ a {
   grid-area: terms;
 }
 
-.service-second {
-  grid-area: second;
-  align-self: start;
+.service-more {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 2vw, 2rem);
+}
+
+.service-more a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-more strong {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.service-more a:hover strong {
+  text-decoration-thickness: 3px;
+}
+
+.service-more .clip {
+  aspect-ratio: 16 / 9;
+}
+
+.service-more p {
+  margin-top: 0.35rem;
+  font-size: var(--step-small);
+  text-wrap: pretty;
 }
 
 .service-shot a {
@@ -2181,7 +2216,7 @@ a {
   }
 
   .service {
-    grid-template-areas: "what" "terms" "includes" "media" "second";
+    grid-template-areas: "what" "terms" "includes" "media";
     grid-template-rows: none;
   }
 
@@ -2228,6 +2263,10 @@ a {
 
   .report-level {
     grid-row: auto;
+  }
+
+  .service-more {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .report .build-views {

@@ -445,6 +445,7 @@ export const WORKS = [
     ],
     cover: '/shots/itel-1.webp',
     images: [
+      '/videos/itel.mp4',
       '/shots/itel-1.webp',
       '/shots/itel-2.webp',
     ],
@@ -592,15 +593,18 @@ export const WORKS = [
     result: 'Version 3.0 live',
     tone: 'ocean',
     stills: [
-      'Dashboard',
-      'Sales',
-      'Receipts',
+      'Dashboard, with sample data',
+      'Checkout, with sample data',
+      'Debts, with sample data',
     ],
     cover: '/shots/polaris-1.png',
     images: [
+      '/videos/polaris.mp4',
       '/shots/polaris-1.png',
+      '/shots/polaris-2.png',
+      '/shots/polaris-3.png',
     ],
-    repo: 'https://github.com/MarvelCollin/Polaris',
+    repo: null,
   },
   {
     slug: 'sahabat-sentarum-landing',
@@ -722,6 +726,7 @@ export const WORKS = [
     ],
     cover: '/shots/hiring-system-1.png',
     images: [
+      '/videos/hiring-system.mp4',
       '/shots/hiring-system-1.png',
       '/shots/hiring-system-2.png',
       '/shots/hiring-system-3.png',

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 const FFMPEG = process.env.FFMPEG ?? 'ffmpeg';
 const SOURCES = process.env.VIDEO_SOURCES ?? 'C:/Personal/Career/portfolio/_upwork';
+const PREVIEWS = 'C:/Personal/Career/portfolio/_tools/service-previews/out';
 const OUT = 'public/videos';
 
 const VIDEOS = [
@@ -15,6 +16,9 @@ const VIDEOS = [
   { slug: 'hollin', source: '06-hollin', cardStart: 0 },
   { slug: 'hirple', source: '07-hirple', cardStart: 0 },
   { slug: 'basely', input: 'C:/Work/basely/design/video/out/basely-modules.mp4', cardStart: 0 },
+  { slug: 'hiring-system', input: join(PREVIEWS, 'hiring-system.mp4'), cardStart: 0, cardLength: 12 },
+  { slug: 'itel', input: join(PREVIEWS, 'itel.mp4'), cardStart: 0, cardLength: 12 },
+  { slug: 'polaris', input: join(PREVIEWS, 'polaris.mp4'), cardStart: 0, cardLength: 12 },
   { slug: 'metalvlug', input: 'public/videos/metalvlug.mp4', phoneOnly: true },
 ];
 
@@ -46,7 +50,7 @@ for (const video of VIDEOS) {
     sizes.push(`full ${Math.round(statSync(full).size / 1024)} KB`);
   }
   if (!phoneOnly && !video.phoneOnly) {
-    encode(['-ss', String(video.cardStart), '-t', '10', '-i', input, '-vf', 'scale=1280:-2:flags=lanczos', ...H264, '-preset', 'veryslow', '-crf', '33', '-maxrate', '450k', '-bufsize', '900k', card]);
+    encode(['-ss', String(video.cardStart), '-t', String(video.cardLength ?? 10), '-i', input, '-vf', 'scale=1280:-2:flags=lanczos', ...H264, '-preset', 'veryslow', '-crf', '33', '-maxrate', '450k', '-bufsize', '900k', card]);
     sizes.push(`card ${Math.round(statSync(card).size / 1024)} KB`);
   }
   console.log(`${slug}: ${sizes.join(', ')}`);

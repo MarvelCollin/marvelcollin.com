@@ -14,6 +14,7 @@ const VIDEOS = [
   { slug: 'underkeel', source: '05-underkeel', cardStart: 0 },
   { slug: 'hollin', source: '06-hollin', cardStart: 0 },
   { slug: 'hirple', source: '07-hirple', cardStart: 0 },
+  { slug: 'basely', input: 'C:/Work/basely/design/video/out/basely-modules.mp4', cardStart: 0 },
   { slug: 'metalvlug', input: 'public/videos/metalvlug.mp4', phoneOnly: true },
 ];
 

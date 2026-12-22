@@ -26,6 +26,7 @@ export const WORKS = [
     ],
     cover: '/shots/basely-1.jpg',
     images: [
+      '/videos/basely.mp4',
       '/shots/basely-1.jpg',
       '/shots/basely-2.jpg',
       '/shots/basely-3.jpg',
@@ -34,7 +35,7 @@ export const WORKS = [
       '/shots/basely-6.jpg',
     ],
     repo: null,
-    live: null,
+    live: 'https://basely-one.vercel.app',
   },
   {
     slug: 'hirple',

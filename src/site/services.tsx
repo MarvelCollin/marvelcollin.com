@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { QUESTIONS, SERVICES, serviceId, STEPS, type Media, type Service, type Showcase, type Tier } from '../content/services';
+import { QUESTIONS, SERVICES, serviceId, STEPS, type Findings, type Media, type Service, type Showcase, type Tier } from '../content/services';
 import { useContent } from '../content/use-content';
 import { responsive } from '../lib/img';
 import { videoOf } from '../lib/video';
@@ -14,16 +14,19 @@ const REVIEW = {
   where: 'JOINENJOY, Berlin',
 };
 
-function Report({ media }: { media: Extract<Media, { kind: 'report' }> }) {
+function Report({ media }: { media: Findings }) {
   return (
     <figure className="report">
-      <figcaption>{media.title}</figcaption>
+      <figcaption>
+        {media.label && <span className="report-name">{media.label}</span>}
+        {media.title}
+      </figcaption>
       <ol>
         {media.findings.map(({ level, tone, problem, fix }) => (
           <li key={problem} data-level={tone}>
             <span className="report-level">{level}</span>
             <p className="report-problem">{problem}</p>
-            <p className="report-fix"><span className="unseen">Fixed: </span>{fix}</p>
+            <p className="report-fix"><span className={tone === 'plain' ? 'report-fixed' : 'unseen'}>Fixed: </span>{fix}</p>
           </li>
         ))}
       </ol>
@@ -40,7 +43,7 @@ function Report({ media }: { media: Extract<Media, { kind: 'report' }> }) {
   );
 }
 
-function Shot({ slug, caption }: { slug: string; caption: string }) {
+function Shot({ slug, caption }: { slug: string; caption?: string }) {
   const { works } = useContent();
   const work = works.find((entry) => entry.slug === slug);
   if (!work?.cover) return null;
@@ -49,7 +52,7 @@ function Shot({ slug, caption }: { slug: string; caption: string }) {
       <a href={workHref(slug)} tabIndex={-1} aria-hidden="true">
         <Clip cover={work.cover} video={videoOf(work)} sizes="(max-width: 900px) 92vw, 52vw" alt="" />
       </a>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
@@ -65,7 +68,7 @@ function Build({ media }: { media: Showcase }) {
   return (
     <figure className="report build">
       <figcaption>
-        <span className="build-name">{media.name}</span>
+        <span className="report-name">{media.name}</span>
         {media.title}
       </figcaption>
       <div className="build-stage">
@@ -106,6 +109,14 @@ function Build({ media }: { media: Showcase }) {
 
 function Visual({ media }: { media: Media }) {
   if (media.kind === 'work') return <Shot slug={media.slug} caption={media.caption} />;
+  if (media.kind === 'solved') {
+    return (
+      <>
+        <Shot slug={media.slug} />
+        <Report media={media.report} />
+      </>
+    );
+  }
   return media.kind === 'build' ? <Build media={media} /> : <Report media={media} />;
 }
 

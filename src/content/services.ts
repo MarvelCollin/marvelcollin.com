@@ -5,7 +5,7 @@ export interface Proof {
 
 export interface Finding {
   level: string;
-  tone: 'critical' | 'high' | 'medium' | 'done';
+  tone: 'critical' | 'high' | 'medium' | 'done' | 'plain';
   problem: string;
   fix: string;
 }
@@ -22,10 +22,16 @@ export interface Showcase {
   note: string;
 }
 
-export type Media =
-  | Showcase
-  | { kind: 'work'; slug: string; caption: string }
-  | { kind: 'report'; title: string; findings: Finding[]; note: string; source?: { label: string; href: string } };
+export interface Findings {
+  kind: 'report';
+  label?: string;
+  title: string;
+  findings: Finding[];
+  note: string;
+  source?: { label: string; href: string };
+}
+
+export type Media = Showcase | Findings | { kind: 'work'; slug: string; caption: string } | { kind: 'solved'; slug: string; report: Findings };
 
 export interface Tier {
   key: string;
@@ -120,7 +126,23 @@ export const SERVICES: Service[] = [
       { slug: 'glut', name: 'Glut Sauna & Kaltbad' },
       { slug: 'loosenut', name: 'Loosenut Bike Clinic' },
     ],
-    media: { kind: 'work', slug: 'glut', caption: 'Glut Sauna & Kaltbad, a WordPress site with bookings.' },
+    media: {
+      kind: 'solved',
+      slug: 'glut',
+      report: {
+        kind: 'report',
+        label: 'What it solves: a sauna house with classes',
+        title: 'Glut Sauna & Kaltbad, classes that book, pay and fill themselves',
+        findings: [
+          { level: 'Problem', tone: 'plain', problem: 'Two people grab the last place at once.', fix: 'The place is held while one booking finishes, so it is never sold twice.' },
+          { level: 'Problem', tone: 'plain', problem: 'Late cancels leave empty places.', fix: 'A waitlist books, charges and emails the next person with credits the moment a place frees up.' },
+          { level: 'Problem', tone: 'plain', problem: 'Credits counted by hand.', fix: "Every pack, booking and refund is a line in the member's history, so the balance always adds up." },
+          { level: 'Problem', tone: 'plain', problem: 'The front desk juggles paper lists.', fix: "Today's sessions, rosters, walk-ins and no-shows in one place, with a Front desk role that sees only the class screens." },
+          { level: 'Problem', tone: 'plain', problem: 'Members keep asking what they have left.', fix: 'A member area with credits, the month pass, upcoming bookings and a one-step renewal.' },
+        ],
+        note: 'WordPress and WooCommerce with a custom booking plugin, 56 automated tests, Lighthouse 98 to 100 on the home page in local tests.',
+      },
+    },
   },
   {
     key: 'app-rescue',

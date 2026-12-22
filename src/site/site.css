@@ -1120,6 +1120,15 @@ a {
   text-wrap: balance;
 }
 
+.service-shot + .report {
+  margin-top: 1rem;
+}
+
+.report-fixed {
+  font-weight: 750;
+  color: var(--distilled);
+}
+
 .report ol {
   display: grid;
   gap: 0;
@@ -1198,7 +1207,7 @@ a {
   text-underline-offset: 0.3em;
 }
 
-.build-name {
+.report-name {
   display: block;
   margin-bottom: 0.25rem;
   font-size: var(--step-small);

@@ -1,5 +1,5 @@
 import { PROFILE } from '../src/content/profile';
-import { QUESTIONS, SERVICES, SERVICES_PATH, serviceId, STEPS } from '../src/content/services';
+import { QUESTIONS, SERVICES, SERVICES_PATH, serviceId, STEPS, type Findings } from '../src/content/services';
 import { clientOf } from '../src/lib/client';
 import { HOME_TITLE, pageTitle } from '../src/lib/titles';
 import { paperHref, workHref } from '../src/lib/work-link';
@@ -248,6 +248,9 @@ export function workPage(d: SiteData, w: Project): Page {
   };
 }
 
+const findings = (r: Findings) =>
+  `<h4>${esc(r.label ? `${r.label}. ${r.title}` : r.title)}</h4><ul>${r.findings.map((f) => `<li>${esc(f.level)}: ${esc(f.problem)} Fixed: ${esc(f.fix)}</li>`).join('')}</ul>${para(r.note)}`;
+
 export function servicesPage(d: SiteData): Page {
   const byslug = new Map(d.works.map((w) => [w.slug, w]));
   const offers = SERVICES.map((s) => {
@@ -262,7 +265,9 @@ export function servicesPage(d: SiteData): Page {
         : para(`${s.price}. ${s.time}.`),
       proof.length ? `<p>Examples: ${proof.join(', ')}</p>` : '',
       s.media.kind === 'report'
-        ? `<h4>${esc(s.media.title)}</h4><ul>${s.media.findings.map((f) => `<li>${esc(f.level)}: ${esc(f.problem)} Fixed: ${esc(f.fix)}</li>`).join('')}</ul>${para(s.media.note)}`
+        ? findings(s.media)
+        : s.media.kind === 'solved'
+        ? findings(s.media.report)
         : s.media.kind === 'build'
           ? `<h4>${esc(s.media.name)}: ${esc(s.media.title)}</h4>${para(s.media.line)}<ul>${s.media.parts.map((p) => `<li>${esc(p.name)}: ${esc(p.text)}</li>`).join('')}</ul><p>${s.media.links.map((l) => link(l.href, l.label)).join(', ')}</p>${para(s.media.note)}`
           : para(s.media.caption),

@@ -27,13 +27,17 @@ function toData(rows: ContentRows): ContentData {
   };
 }
 
-export function cachedContent(): ContentData | null {
+function parsed(read: () => string | null | undefined): ContentData | null {
   try {
-    const raw = localStorage.getItem(SNAPSHOT);
+    const raw = read();
     return raw ? toData(JSON.parse(raw) as ContentRows) : null;
   } catch {
     return null;
   }
+}
+
+export function cachedContent(): ContentData | null {
+  return parsed(() => localStorage.getItem(SNAPSHOT)) ?? parsed(() => document.getElementById('content-seed')?.textContent);
 }
 
 export async function loadContent(): Promise<ContentData> {

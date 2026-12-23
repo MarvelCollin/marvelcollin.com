@@ -30,7 +30,7 @@ export function seo(): Plugin {
       const shared = await writeShareImages(root, outDir, [...data.works.map((w) => w.cover), ...data.papers.map((p) => p.photos?.[0]?.src)]);
       const pages = [homePage(data), servicesPage(data), ...data.works.map((w) => workPage(data, w)), ...data.papers.map((p) => paperPage(data, p))];
       await Promise.all([
-        ...pages.map((p) => emit(join(outDir, p.path, 'index.html'), renderHtml(template, p))),
+        ...pages.map((p) => emit(join(outDir, p.path, 'index.html'), renderHtml(template, p, data.raw))),
         emit(join(outDir, 'sitemap.xml'), sitemap(pages)),
         emit(join(outDir, 'llms.txt'), llms(data)),
         emit(join(outDir, 'llms-full.txt'), llmsFull(data)),

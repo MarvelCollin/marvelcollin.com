@@ -382,7 +382,7 @@ const META: [RegExp, (p: Page) => string][] = [
   [/<div id="app"><\/div>/, (p) => `<div id="app">${p.body}</div>`],
 ];
 
-export function renderHtml(template: string, page: Page): string {
+export function renderHtml(template: string, page: Page, content: string): string {
   let html = template;
   for (const [pattern, make] of META) {
     if (!pattern.test(html)) throw new Error(`SEO prerender could not find ${pattern} in index.html`);
@@ -400,7 +400,8 @@ export function renderHtml(template: string, page: Page): string {
     `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />`,
     `<script type="application/ld+json">${graph}</script>`,
   ].join('\n');
-  return html.replace('</head>', () => `${head}\n</head>`);
+  const seed = `<script type="application/json" id="content-seed">${content.replace(/</g, '\\u003c')}</script>`;
+  return html.replace('</head>', () => `${head}\n</head>`).replace('</body>', () => `${seed}\n</body>`);
 }
 
 export function notFound(template: string): string {

@@ -7,6 +7,7 @@ import type { Award, Education, HistoryItem, Paper, Project, Skill } from '../sr
 import type { ExperienceRow, RecognitionRow, WorkRow } from '../src/types/rows';
 
 export interface SiteData {
+  raw: string;
   works: Project[];
   skills: Skill[];
   experience: HistoryItem[];
@@ -30,8 +31,10 @@ export async function loadSiteData(): Promise<SiteData> {
   if (!res.ok) {
     throw new Error(`SEO prerender could not load content (${res.status}). Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.`);
   }
-  const rows = (await res.json()) as Rows;
+  const raw = await res.text();
+  const rows = JSON.parse(raw) as Rows;
   const data: SiteData = {
+    raw,
     works: rows.works.map(rowToWork),
     skills: rows.skills,
     experience: rows.experience.map(rowToExperience),

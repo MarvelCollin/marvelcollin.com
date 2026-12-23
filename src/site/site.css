@@ -922,6 +922,65 @@ a {
   margin-bottom: clamp(2.5rem, 5vw, 5rem);
 }
 
+.review-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  column-gap: var(--margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.review-track::-webkit-scrollbar {
+  display: none;
+}
+
+.review-track > li {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.review-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.review-steps button {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .review-steps button:hover {
+    background: var(--accent);
+  }
+}
+
+.review-steps svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.review-steps p {
+  margin-left: 0.75rem;
+  font-size: var(--step-small);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 .review {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);

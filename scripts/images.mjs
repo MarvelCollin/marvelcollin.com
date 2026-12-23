@@ -2,19 +2,19 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { parse } from 'node:path';
 import sharp from 'sharp';
 
-const DIRS = ['shots', 'certs', 'logos', 'me'];
+const SOURCES = { shots: 'media/shots', certs: 'public/certs', logos: 'public/logos', me: 'public/me' };
 const WIDTHS = [400, 800, 1600];
 const OUT = 'public/img';
 const MANIFEST = 'src/assets/image-sizes.json';
 
 const manifest = {};
 
-for (const dir of DIRS) {
+for (const [dir, from] of Object.entries(SOURCES)) {
   rmSync(`${OUT}/${dir}`, { recursive: true, force: true });
   mkdirSync(`${OUT}/${dir}`, { recursive: true });
-  for (const file of readdirSync(`public/${dir}`)) {
+  for (const file of readdirSync(from)) {
     if (!/\.(png|jpe?g|webp)$/i.test(file)) continue;
-    const source = sharp(`public/${dir}/${file}`);
+    const source = sharp(`${from}/${file}`);
     const { width } = await source.metadata();
     const widths = WIDTHS.filter((w) => w < width).concat(width > WIDTHS.at(-1) ? [] : [width]);
     const { name } = parse(file);

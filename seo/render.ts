@@ -5,13 +5,13 @@ import { HOME_TITLE, pageTitle } from '../src/lib/titles';
 import { paperHref, workHref } from '../src/lib/work-link';
 import type { Award, Education, HistoryItem, Paper, Project } from '../src/types/content';
 import type { SiteData } from './data';
+import { OG_IMAGE, shareImage } from './share';
 
 const SITE = PROFILE.site;
 const PERSON_ID = `${SITE}/#person`;
 const WEBSITE_ID = `${SITE}/#website`;
 const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const KINDS = /^(full-time|part-time|internship|freelance|contract)$/i;
-export const OG_IMAGE = '/img/og/marvel-collin-lab-1200x630.png';
 
 export interface Page {
   path: string;
@@ -222,7 +222,7 @@ export function workPage(d: SiteData, w: Project): Page {
     path,
     title: pageTitle(w.name),
     description: clip(`${w.name}: ${w.brief} ${w.role}. Built with ${w.stack}.`),
-    image: abs(w.cover ?? OG_IMAGE),
+    image: abs(shareImage(w.cover)),
     imageAlt: w.cover ? `${w.name} screenshot` : `${PROFILE.name}, ${PROFILE.jobTitle}`,
     type: 'article',
     body,
@@ -235,7 +235,7 @@ export function workPage(d: SiteData, w: Project): Page {
         description: w.desc,
         text: w.body.join('\n\n'),
         url: SITE + path,
-        image: w.cover ? abs(w.cover) : undefined,
+        image: w.cover ? abs(shareImage(w.cover)) : undefined,
         keywords: w.stack.split('·').map((s) => s.trim()).filter(Boolean),
         codeRepository: w.repo,
         sameAs: w.live ? [w.live] : undefined,
@@ -346,7 +346,7 @@ export function paperPage(d: SiteData, p: Paper): Page {
     path,
     title: pageTitle(p.title),
     description: clip(p.summary),
-    image: abs(p.photos?.[0]?.src ?? OG_IMAGE),
+    image: abs(shareImage(p.photos?.[0]?.src)),
     imageAlt: p.photos?.[0]?.alt ?? `${PROFILE.name}, ${PROFILE.jobTitle}`,
     type: 'article',
     body,

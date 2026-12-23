@@ -19,15 +19,12 @@ function hash(files: string[]): string {
 function versions(root: string): Record<string, string> {
   const pub = join(root, 'public');
   const sizes = JSON.parse(readFileSync(join(root, 'src/assets/image-sizes.json'), 'utf8')) as Sizes;
+  const files = DIRS.filter((dir) => existsSync(join(pub, dir))).flatMap((dir) => readdirSync(join(pub, dir)).map((file) => `/${dir}/${file}`));
   const out: Record<string, string> = {};
-  for (const dir of DIRS) {
-    if (!existsSync(join(pub, dir))) continue;
-    for (const file of readdirSync(join(pub, dir))) {
-      const url = `/${dir}/${file}`;
-      const size = sizes[url];
-      const variants = size ? size.widths.map((w) => join(pub, `${size.base}-${w}.webp`)) : [];
-      out[url] = hash([join(pub, url), ...variants]);
-    }
+  for (const url of new Set([...files, ...Object.keys(sizes)])) {
+    const size = sizes[url];
+    const variants = size ? size.widths.map((w) => join(pub, `${size.base}-${w}.webp`)) : [];
+    out[url] = hash([join(pub, url), ...variants]);
   }
   return out;
 }

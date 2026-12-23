@@ -27,7 +27,7 @@ Nothing on the site is hardcoded. Five tables back the public pages, read by `ap
 | `portofolio_kolin_recognition` | Awards and recognition |
 | `portofolio_kolin_education` | Education timeline |
 
-Images live in the `portofolio-kolin-media` Storage bucket, and screenshots committed under `public/shots/` are served directly. A work that lists `/videos/<slug>.mp4` in `images` shows that video first, with `cover` as its poster, and plays `/videos/<slug>-card.mp4` as its card thumbnail.
+Images live in the `portofolio-kolin-media` Storage bucket, and screenshots live in `media/shots/`: `npm run images` turns each one into the WebP sizes under `public/img/shots/`, and the build makes the social preview from the original. The site still names them `/shots/<file>`. A work that lists `/videos/<slug>.mp4` in `images` shows that video first, with `cover` as its poster, and plays `/videos/<slug>-card.mp4` as its card thumbnail.
 
 The browser never talks to Supabase. `api/content.ts` reads the five tables with the anon key and returns them as one JSON document with `s-maxage=3600` and a week of `stale-while-revalidate`, so Supabase is hit about once an hour per region no matter the traffic. A change to the data shows up within the hour, or at once after a redeploy. There is no admin panel. Rows are inserted with the seed script below.
 
@@ -85,7 +85,7 @@ src/
     api/          content loader and row mappers
   Interface/      row and view model types
 scripts/          seeding and migration runners
-public/shots/     committed project screenshots
+media/shots/      original project screenshots, never deployed
 ```
 
 ## Deploying

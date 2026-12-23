@@ -149,6 +149,11 @@
   ],
   "redirects": [
     {
+      "source": "/shots/:name.:kind(png|jpg|webp)",
+      "destination": "/img/shots/:name-800.webp",
+      "permanent": true
+    },
+    {
       "source": "/metalvlug",
       "destination": "/metalvlug/",
       "permanent": true

@@ -133,9 +133,13 @@ export function World({ children }: { children: ReactNode }) {
     };
     window.addEventListener('scroll', wake, { passive: true });
     pages.observe(document.documentElement, { attributes: true, attributeFilter: ['data-reading'] });
-    requestAnimationFrame(wake);
+    const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 200));
+    const settled = () => idle(wake, { timeout: 1500 });
+    if (document.readyState === 'complete') settled();
+    else window.addEventListener('load', settled, { once: true });
     return () => {
       gone = true;
+      window.removeEventListener('load', settled);
       window.removeEventListener('scroll', wake);
       pages.disconnect();
       window.removeEventListener('scroll', scene);
